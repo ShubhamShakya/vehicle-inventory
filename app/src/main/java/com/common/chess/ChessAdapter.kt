@@ -59,6 +59,7 @@ class ChessAdapter(
             if (activity.isCheck) {
                 // Optionally inform the player that they're in check
                 activity.showError("You are in check! You must make a valid move to get out of check.")
+                return
             }
 
             val prevSelectedChessBloc = chessAdapter.chessBlocs.find { it.isSelected }
@@ -93,7 +94,11 @@ class ChessAdapter(
                 ) ?: false
 
                 if (!canMove) {
-                    activity.showError("Move not possible")
+                    if (prevSelectedChessBloc.piece is King){
+                        activity.showError("You are checkmate! Game over.")
+                    } else {
+                        activity.showError("Move not possible")
+                    }
                     prevSelectedChessBloc.isSelected = false
                     targetChessBloc.isSelected = false
                 } else {
@@ -105,27 +110,39 @@ class ChessAdapter(
                     prevSelectedChessBloc.updateChessPiece(null)
 
                     // Find the King of the current player
-                    val king = findKing(chessAdapter.chessBlocs, activity.isWhiteTurn)
-                    if (king != null) {
-                        // Check if the King is in check after the move
-                        if (isKingInCheck(chessAdapter.chessBlocs, king)) {
+                    val currentPlayerKing = findKing(chessAdapter.chessBlocs, activity.isWhiteTurn)
+                    if (currentPlayerKing != null) {
+                        // Check if the current player's King is in check after the move
+                        if (isKingInCheck(chessAdapter.chessBlocs, currentPlayerKing)) {
                             // Undo the move
                             prevSelectedChessBloc.updateChessPiece(prevSelectedChessBlocChessPiece)
                             targetChessBloc.updateChessPiece(targetChessBlocChessPiece)
-
-                            if (isCheckmate(chessAdapter.chessBlocs, king)) {
-                                activity.showError("King is in check!")
-                            } else {
-                                activity.showError("Move puts King in check, invalid move")
-                            }
-                        } else {
-                            // Update the check and checkmate flags
-                            updateCheckAndCheckmateFlags(king)
-
-                            // Update the turn if the move is valid
-                            activity.isWhiteTurn = !activity.isWhiteTurn
+                            activity.showError("Move puts your King in check, invalid move")
+                            return
                         }
                     }
+
+                    // Find the opponent's King
+                    val opponentKing = findKing(chessAdapter.chessBlocs, !activity.isWhiteTurn)
+                    if (opponentKing != null) {
+                        // Check if the opponent's King is in check after the move
+                        if (isKingInCheck(chessAdapter.chessBlocs, opponentKing)) {
+                            // Check if the opponent's King is in checkmate
+                            if (isCheckmate(chessAdapter.chessBlocs, opponentKing)) {
+                                activity.showError("Checkmate! You win!")
+                                // Handle game over logic here (e.g., reset the game or show a win dialog)
+                            } else {
+                                activity.showError("The opponent's King is in check!")
+                            }
+                        }
+                    }
+
+                    // Update the check and checkmate flags for both players
+                    updateCheckAndCheckmateFlags(currentPlayerKing!!)
+                    updateCheckAndCheckmateFlags(opponentKing!!)
+
+                    // Switch turns only if the move is valid
+                    activity.isWhiteTurn = !activity.isWhiteTurn
                 }
             } else {
                 prevSelectedChessBloc.isSelected = false
