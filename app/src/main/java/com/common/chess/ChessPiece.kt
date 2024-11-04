@@ -1,4 +1,4 @@
-package com.ak.chess
+package com.common.chess
 
 abstract class ChessPiece(val isWhite: Boolean, val position: Int) {
     abstract fun canMove(possibleBlocMoves: List<ChessBloc>, toMoveLocation: Int): Boolean

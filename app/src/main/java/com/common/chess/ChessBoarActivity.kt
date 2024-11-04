@@ -1,11 +1,11 @@
-package com.ak.chess
+package com.common.chess
 
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
-import com.ak.chess.Utils.getInitialChessBoard
-import com.ak.chess.databinding.ActivityMainBinding
+import com.common.chess.Utils.getInitialChessBoard
+import com.common.chess.databinding.ActivityMainBinding
 
 class ChessBoarActivity : AppCompatActivity() {
 

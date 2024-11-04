@@ -1,4 +1,4 @@
-package com.ak.chess
+package com.common.chess
 
 import org.junit.Test
 

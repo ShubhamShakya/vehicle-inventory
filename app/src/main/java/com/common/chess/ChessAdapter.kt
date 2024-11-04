@@ -1,12 +1,12 @@
-package com.ak.chess
+package com.common.chess
 
 import android.graphics.Rect
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.ak.chess.Utils.getChessBlocBackground
-import com.ak.chess.databinding.LayoutChessBlocBinding
+import com.common.chess.Utils.getChessBlocBackground
+import com.common.chess.databinding.LayoutChessBlocBinding
 
 class ChessAdapter(
     val activity: ChessBoarActivity,

@@ -1,4 +1,4 @@
-package com.ak.chess
+package com.common.chess
 
 import android.view.View
 

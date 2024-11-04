@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.ak.chess"
+    namespace = "com.common.chess"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.ak.chess"
+        applicationId = "com.common.chess"
         minSdk = 29
         targetSdk = 34
         versionCode = 1
