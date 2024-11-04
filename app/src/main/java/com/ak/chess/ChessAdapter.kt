@@ -41,6 +41,7 @@ class ChessAdapter(
                 if (prevSlctdChessBloc == null){
                     if (chessBloc.piece != null) {
                         chessBloc.isSelected = !chessBloc.isSelected
+//                        chessAdapter.notifyItemChanged(chessBloc.position)
                         chessAdapter.notifyDataSetChanged()
                     }
                     return@setSafeOnClickListener
