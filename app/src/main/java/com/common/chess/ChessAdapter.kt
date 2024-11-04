@@ -41,6 +41,7 @@ class ChessAdapter(
 
             binding.chessBloc.setBackgroundResource(getChessBlocBackground(chessBloc))
             binding.ivCheckPiece.setImageResource(Utils.getChessPieceImageResourceId(chessBloc.piece))
+            binding.ivCircle.visibility = if (chessBloc.isPossibleMove) View.VISIBLE else View.GONE
 
             binding.chessBloc.setSafeOnClickListener {
                 handleChessBlocClick(chessBloc)
@@ -68,6 +69,7 @@ class ChessAdapter(
                 // Select a piece
                 if (chessBloc.piece != null && activity.isWhiteTurn == chessBloc.piece?.isWhite) {
                     chessBloc.isSelected = !chessBloc.isSelected
+                    showPossibleMoves(chessBloc)
                     chessAdapter.notifyDataSetChanged()
                 }
                 return
@@ -76,12 +78,26 @@ class ChessAdapter(
             if (prevSelectedChessBloc.piece != null) {
                 if (prevSelectedChessBloc.position != chessBloc.position) {
                     processMove(prevSelectedChessBloc, chessBloc)
+                    clearPossibleMoves()
                 } else {
                     // Deselect if the same bloc is clicked
                     chessBloc.isSelected = !chessBloc.isSelected
+                    clearPossibleMoves()
                 }
                 chessAdapter.notifyDataSetChanged()
             }
+        }
+
+
+        private fun showPossibleMoves(selectedBloc: ChessBloc) {
+            clearPossibleMoves()
+            val possibleMoves =
+                selectedBloc.piece?.getPossibleMoves(chessAdapter.chessBlocs) ?: return
+            possibleMoves.forEach { it.isPossibleMove = true }
+        }
+
+        private fun clearPossibleMoves() {
+            chessAdapter.chessBlocs.forEach { it.isPossibleMove = false }
         }
 
         private fun processMove(prevSelectedChessBloc: ChessBloc, targetChessBloc: ChessBloc) {
@@ -94,7 +110,7 @@ class ChessAdapter(
                 ) ?: false
 
                 if (!canMove) {
-                    if (prevSelectedChessBloc.piece is King){
+                    if (prevSelectedChessBloc.piece is King) {
                         activity.showError("You are checkmate! Game over.")
                     } else {
                         activity.showError("Move not possible")
