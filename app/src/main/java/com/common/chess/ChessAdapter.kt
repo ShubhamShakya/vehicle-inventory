@@ -63,10 +63,8 @@ class ChessAdapter(
                                 prevSlctdChessBloc.isSelected = false
                                 chessBloc.isSelected = false
                             } else {
-                                chessBloc.piece = prevSlctdChessBloc.piece
-                                prevSlctdChessBloc.piece = null
-                                prevSlctdChessBloc.isSelected = false
-                                chessBloc.isSelected = false
+                                chessBloc.updateChessPiece(prevSlctdChessBloc.piece)
+                                prevSlctdChessBloc.updateChessPiece(null)
                             }
                         } else {
                             prevSlctdChessBloc.isSelected = false
