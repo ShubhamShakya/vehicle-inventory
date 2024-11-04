@@ -1,6 +1,7 @@
 package com.common.chess
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
@@ -11,6 +12,7 @@ class ChessBoarActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var chessAdapter: ChessAdapter
+    public var isWhiteTurn = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,6 +25,7 @@ class ChessBoarActivity : AppCompatActivity() {
             layoutManager = GridLayoutManager(this@ChessBoarActivity, 8)
             addItemDecoration(EqualHeightItemDecoration(8))
             adapter = chessAdapter
+            overScrollMode = View.OVER_SCROLL_NEVER
         }
 
     }

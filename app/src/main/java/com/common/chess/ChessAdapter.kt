@@ -38,11 +38,14 @@ class ChessAdapter(
 
             binding.chessBloc.setSafeOnClickListener {
                 val prevSlctdChessBloc = chessAdapter.chessBlocs.find { it.isSelected }
-                if (prevSlctdChessBloc == null){
+                if (prevSlctdChessBloc == null) {
+
                     if (chessBloc.piece != null) {
-                        chessBloc.isSelected = !chessBloc.isSelected
+                        if (activity.isWhiteTurn == chessBloc.piece?.isWhite) {
+                            chessBloc.isSelected = !chessBloc.isSelected
 //                        chessAdapter.notifyItemChanged(chessBloc.position)
-                        chessAdapter.notifyDataSetChanged()
+                            chessAdapter.notifyDataSetChanged()
+                        }
                     }
                     return@setSafeOnClickListener
                 }
@@ -63,6 +66,7 @@ class ChessAdapter(
                                 prevSlctdChessBloc.isSelected = false
                                 chessBloc.isSelected = false
                             } else {
+                                activity.isWhiteTurn = !activity.isWhiteTurn
                                 chessBloc.updateChessPiece(prevSlctdChessBloc.piece)
                                 prevSlctdChessBloc.updateChessPiece(null)
                             }
