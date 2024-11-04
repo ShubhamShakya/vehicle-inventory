@@ -13,6 +13,8 @@ class ChessBoarActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var chessAdapter: ChessAdapter
     public var isWhiteTurn = true
+    public var isCheck = false
+    public var isCheckMate = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
