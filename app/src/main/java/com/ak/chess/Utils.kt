@@ -1,6 +1,5 @@
 package com.ak.chess
 
-import android.content.Context
 import android.view.View
 
 object Utils {
@@ -39,41 +38,26 @@ object Utils {
         val blackBackRow = listOf(0, 1, 2, 3, 4, 5, 6, 7)
 
         // Add pawns
-        whitePawnPositions.forEach {
-            chessPieces.add(
-                ChessPiece(
-                    ChessPieceType.PAWN,
-                    isWhite = true,
-                    position = it
-                )
-            )
-        }
-        blackPawnPositions.forEach {
-            chessPieces.add(
-                ChessPiece(
-                    ChessPieceType.PAWN,
-                    isWhite = false,
-                    position = it
-                )
-            )
-        }
+        whitePawnPositions.forEach { chessPieces.add(Pawn(isWhite = true, position = it)) }
+        blackPawnPositions.forEach { chessPieces.add(Pawn(isWhite = false, position = it)) }
 
         // Add back row pieces
-        val backRowTypes = listOf(
-            ChessPieceType.ROOK,
-            ChessPieceType.KNIGHT,
-            ChessPieceType.BISHOP,
-            ChessPieceType.QUEEN,
-            ChessPieceType.KING,
-            ChessPieceType.BISHOP,
-            ChessPieceType.KNIGHT,
-            ChessPieceType.ROOK
+        val backRowFactories = listOf<(Boolean, Int) -> ChessPiece>(
+            { isWhite, position -> Rook(isWhite, position) },
+            { isWhite, position -> Knight(isWhite, position) },
+            { isWhite, position -> Bishop(isWhite, position) },
+            { isWhite, position -> Queen(isWhite, position) },
+            { isWhite, position -> King(isWhite, position) },
+            { isWhite, position -> Bishop(isWhite, position) },
+            { isWhite, position -> Knight(isWhite, position) },
+            { isWhite, position -> Rook(isWhite, position) }
         )
+
         whiteBackRow.forEachIndexed { index, pos ->
-            chessPieces.add(ChessPiece(type = backRowTypes[index], isWhite = true, position = pos))
+            chessPieces.add(backRowFactories[index](true, pos))
         }
         blackBackRow.forEachIndexed { index, pos ->
-            chessPieces.add(ChessPiece(type = backRowTypes[index], isWhite = false, position = pos))
+            chessPieces.add(backRowFactories[index](false, pos))
         }
 
         return chessPieces
@@ -85,15 +69,15 @@ object Utils {
         }
 
         val colorPrefix = if (piece.isWhite) "white_" else "black_"
-        val pieceName = when (piece.type) {
-            ChessPieceType.PAWN -> "pawn"
-            ChessPieceType.ROOK -> "rook"
-            ChessPieceType.KNIGHT -> "knight"
-            ChessPieceType.BISHOP -> "bishop"
-            ChessPieceType.QUEEN -> "queen"
-            ChessPieceType.KING -> "king"
-        }
 
+        val pieceName = when (piece) {
+            is Rook -> "rook"
+            is Knight -> "knight"
+            is Bishop -> "bishop"
+            is Queen -> "queen"
+            is King -> "king"
+            else -> "pawn"
+        }
         // Construct the full resource name
         val resourceName = colorPrefix + pieceName
 

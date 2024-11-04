@@ -1,6 +1,7 @@
 package com.ak.chess
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import com.ak.chess.Utils.getInitialChessBoard
@@ -27,7 +28,7 @@ class ChessBoarActivity : AppCompatActivity() {
     }
 
     fun showError(errorMessage: String) {
-
+        Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
     }
 
 }

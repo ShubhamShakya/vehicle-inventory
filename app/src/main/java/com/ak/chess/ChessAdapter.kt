@@ -8,7 +8,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.ak.chess.Utils.getChessBlocBackground
 import com.ak.chess.databinding.LayoutChessBlocBinding
 
-class ChessAdapter(val activity: ChessBoarActivity, private val chessBlocs: List<ChessBloc> = emptyList()) :
+class ChessAdapter(
+    val activity: ChessBoarActivity,
+    private val chessBlocs: List<ChessBloc> = emptyList()
+) :
     RecyclerView.Adapter<ChessAdapter.ChessBlockViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChessBlockViewHolder {
@@ -34,21 +37,46 @@ class ChessAdapter(val activity: ChessBoarActivity, private val chessBlocs: List
             binding.ivCheckPiece.setImageResource(Utils.getChessPieceImageResourceId(chessBloc.piece))
 
             binding.chessBloc.setSafeOnClickListener {
-                val previousSelected = chessAdapter.chessBlocs.find { it.isSelected }
-
-                if (previousSelected != null && previousSelected.position != chessBloc.position) {
-                    if (previousSelected.piece?.isWhite == chessBloc.piece?.isWhite) {
-                        activity.showError("Same color selected")
-                    } else {
-                        chessBloc.piece = previousSelected.piece
-                        previousSelected.piece = null
-                        previousSelected.isSelected = false
-                        chessBloc.isSelected = false
+                val prevSlctdChessBloc = chessAdapter.chessBlocs.find { it.isSelected }
+                if (prevSlctdChessBloc == null){
+                    if (chessBloc.piece != null) {
+                        chessBloc.isSelected = !chessBloc.isSelected
+                        chessAdapter.notifyDataSetChanged()
                     }
-                } else {
-                    chessBloc.isSelected = !chessBloc.isSelected
+                    return@setSafeOnClickListener
                 }
-                chessAdapter.notifyDataSetChanged()
+
+                if (prevSlctdChessBloc.piece != null) {
+                    if (prevSlctdChessBloc.position != chessBloc.position) {
+
+                        val possibleBlocMoves =
+                            prevSlctdChessBloc.piece?.getPossibleMoves(chessAdapter.chessBlocs)
+                        if (possibleBlocMoves?.isNotEmpty() == true) {
+                            val canMove = prevSlctdChessBloc.piece?.canMove(
+                                possibleBlocMoves,
+                                chessBloc.position
+                            ) ?: false
+
+                            if (!canMove) {
+                                activity.showError("move not possible")
+                                prevSlctdChessBloc.isSelected = false
+                                chessBloc.isSelected = false
+                            } else {
+                                chessBloc.piece = prevSlctdChessBloc.piece
+                                prevSlctdChessBloc.piece = null
+                                prevSlctdChessBloc.isSelected = false
+                                chessBloc.isSelected = false
+                            }
+                        } else {
+                            prevSlctdChessBloc.isSelected = false
+                            chessBloc.isSelected = false
+                            activity.showError("move not possible")
+                        }
+                    } else {
+                        chessBloc.isSelected = !chessBloc.isSelected
+                    }
+                    chessAdapter.notifyDataSetChanged()
+                }
             }
         }
     }
