@@ -11,7 +11,7 @@ import com.common.chess.databinding.LayoutChessBlocBinding
 
 @SuppressLint("NotifyDataSetChanged")
 class ChessAdapter(
-    val activity: ChessBoarActivity,
+    private val activity: ChessBoarActivity,
     private val chessBlocs: List<ChessBloc> = emptyList()
 ) :
     RecyclerView.Adapter<ChessAdapter.ChessBlockViewHolder>() {
@@ -31,7 +31,7 @@ class ChessAdapter(
     }
 
     class ChessBlockViewHolder(
-        val binding: LayoutChessBlocBinding,
+        private val binding: LayoutChessBlocBinding,
         private val activity: ChessBoarActivity,
         private val chessAdapter: ChessAdapter
     ) :
