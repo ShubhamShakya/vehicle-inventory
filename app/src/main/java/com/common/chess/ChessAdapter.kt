@@ -59,6 +59,7 @@ class ChessAdapter(
             // Check if the king is in check
             if (activity.isCheck) {
                 // Optionally inform the player that they're in check
+                // Unable to king or make a move at this point
                 activity.showError("You are in check! You must make a valid move to get out of check.")
                 return
             }
@@ -111,9 +112,17 @@ class ChessAdapter(
 
                 if (!canMove) {
                     if (prevSelectedChessBloc.piece is King) {
-                        activity.showError("You are checkmate! Game over.")
+                        if (targetChessBloc.piece?.isWhite == prevSelectedChessBloc.piece?.isWhite) {
+                            activity.showError("Invalid move: You cannot move to that position.")
+                        }
+//                        else if (isKingInCheck(chessAdapter.chessBlocs, findKing(chessAdapter.chessBlocs, activity.isWhiteTurn))) {
+//                            activity.showError("Invalid move: You cannot move there as it puts you in check.")
+//                        }
+                        else {
+                            activity.showError("Invalid move: You cannot move there as it puts you in check.")
+                        }
                     } else {
-                        activity.showError("Move not possible")
+                        activity.showError("Invalid move: You cannot move to that position.")
                     }
                     prevSelectedChessBloc.isSelected = false
                     targetChessBloc.isSelected = false
@@ -133,7 +142,7 @@ class ChessAdapter(
                             // Undo the move
                             prevSelectedChessBloc.updateChessPiece(prevSelectedChessBlocChessPiece)
                             targetChessBloc.updateChessPiece(targetChessBlocChessPiece)
-                            activity.showError("Move puts your King in check, invalid move")
+                            activity.showError("Invalid move: You cannot move there as it puts you in check.")
                             return
                         }
                     }
@@ -163,7 +172,7 @@ class ChessAdapter(
             } else {
                 prevSelectedChessBloc.isSelected = false
                 targetChessBloc.isSelected = false
-                activity.showError("Move not possible")
+                activity.showError("Invalid move: You cannot move to that position.")
             }
         }
 
