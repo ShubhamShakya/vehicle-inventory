@@ -50,21 +50,27 @@ class ChessAdapter(
 
         private fun handleChessBlocClick(chessBloc: ChessBloc) {
 
+            val prevSelectedChessBloc = chessAdapter.chessBlocs.find { it.isSelected }
+
             // Check for checkmate condition
             if (activity.isCheckMate) {
                 activity.showError("Cannot make a move, you are in checkmate!")
                 return
             }
 
-            // Check if the king is in check
-            if (activity.isCheck) {
-                // Optionally inform the player that they're in check
-                // Unable to king or make a move at this point
-                activity.showError("You are in check! You must make a valid move to get out of check.")
+            if (activity.isCheck && chessBloc.piece !is King) {
+                activity.showError("Cannot make a move, you are in check!")
                 return
             }
 
-            val prevSelectedChessBloc = chessAdapter.chessBlocs.find { it.isSelected }
+            // Check if the king is in check
+//            if (activity.isCheck && chessBloc.piece !is King) {
+//                // Optionally inform the player that they're in check
+//                // Unable to king or make a move at this point
+//
+//                activity.showError("You are in check! You must make a valid move to get out of check.")
+//                return
+//            }
 
             if (prevSelectedChessBloc == null) {
                 // Select a piece
@@ -84,6 +90,7 @@ class ChessAdapter(
                     // Deselect if the same bloc is clicked
                     chessBloc.isSelected = !chessBloc.isSelected
                     clearPossibleMoves()
+                    handleChessBlocClick(chessBloc)
                 }
                 chessAdapter.notifyDataSetChanged()
             }
@@ -111,17 +118,15 @@ class ChessAdapter(
                 ) ?: false
 
                 if (!canMove) {
-                    if (prevSelectedChessBloc.piece is King) {
-                        if (targetChessBloc.piece?.isWhite == prevSelectedChessBloc.piece?.isWhite) {
-                            activity.showError("Invalid move: You cannot move to that position.")
-                        }
+                    if (targetChessBloc.piece?.isWhite == prevSelectedChessBloc.piece?.isWhite) {
+                        activity.showError("Invalid move: You cannot move to that position. It is your own piece")
 //                        else if (isKingInCheck(chessAdapter.chessBlocs, findKing(chessAdapter.chessBlocs, activity.isWhiteTurn))) {
 //                            activity.showError("Invalid move: You cannot move there as it puts you in check.")
 //                        }
-                        else {
+                    } else {
+                        if (prevSelectedChessBloc.piece is King) {
                             activity.showError("Invalid move: You cannot move there as it puts you in check.")
                         }
-                    } else {
                         activity.showError("Invalid move: You cannot move to that position.")
                     }
                     prevSelectedChessBloc.isSelected = false
@@ -135,12 +140,15 @@ class ChessAdapter(
                     prevSelectedChessBloc.updateChessPiece(null)
 
                     // Find the King of the current player
-                    val currentPlayerKing = findKing(chessAdapter.chessBlocs, activity.isWhiteTurn)
+                    val currentPlayerKing =
+                        findKing(chessAdapter.chessBlocs, activity.isWhiteTurn)
                     if (currentPlayerKing != null) {
                         // Check if the current player's King is in check after the move
                         if (isKingInCheck(chessAdapter.chessBlocs, currentPlayerKing)) {
                             // Undo the move
-                            prevSelectedChessBloc.updateChessPiece(prevSelectedChessBlocChessPiece)
+                            prevSelectedChessBloc.updateChessPiece(
+                                prevSelectedChessBlocChessPiece
+                            )
                             targetChessBloc.updateChessPiece(targetChessBlocChessPiece)
                             activity.showError("Invalid move: You cannot move there as it puts you in check.")
                             return
