@@ -66,7 +66,7 @@ class ChessAdapter(
             // Check if the king is in check
 //            if (activity.isCheck && chessBloc.piece !is King) {
 //                // Optionally inform the player that they're in check
-//                // Unable to king or make a move at this point
+//                // Unable to move king or make a move at this point
 //
 //                activity.showError("You are in check! You must make a valid move to get out of check.")
 //                return
@@ -102,6 +102,8 @@ class ChessAdapter(
             val possibleMoves =
                 selectedBloc.piece?.getPossibleMoves(chessAdapter.chessBlocs) ?: return
             possibleMoves.forEach { it.isPossibleMove = true }
+
+            // if possible moves contains isWhite = false , show red circle
         }
 
         private fun clearPossibleMoves() {
