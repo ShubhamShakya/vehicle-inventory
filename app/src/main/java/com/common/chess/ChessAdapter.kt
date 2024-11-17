@@ -121,6 +121,12 @@ class ChessAdapter(
 
                 if (!canMove) {
                     if (targetChessBloc.piece?.isWhite == prevSelectedChessBloc.piece?.isWhite) {
+                        prevSelectedChessBloc.isSelected = !prevSelectedChessBloc.isSelected
+                        targetChessBloc.isSelected = true
+                        clearPossibleMoves()
+                        handleChessBlocClick(targetChessBloc)
+                        return
+
                         activity.showError("Invalid move: You cannot move to that position. It is your own piece")
 //                        else if (isKingInCheck(chessAdapter.chessBlocs, findKing(chessAdapter.chessBlocs, activity.isWhiteTurn))) {
 //                            activity.showError("Invalid move: You cannot move there as it puts you in check.")
