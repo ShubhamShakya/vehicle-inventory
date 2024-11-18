@@ -53,12 +53,23 @@ class ChessAdapter(
             val prevSelectedChessBloc = chessAdapter.chessBlocs.find { it.isSelected }
 
             // Check for checkmate condition
-            if (activity.isCheckMate) {
+            if (activity.isWhiteCheckMate) {
+                activity.showError("Cannot make a move, your opponent check!")
+                return
+            }
+
+            // Check for checkmate condition
+            if (activity.isBlackCheckMate) {
                 activity.showError("Cannot make a move, you are in checkmate!")
                 return
             }
 
-            if (activity.isCheck && chessBloc.piece !is King) {
+//            if (activity.isCheck && chessBloc.piece !is King) {
+//                activity.showError("Cannot make a move, your opponent checkmate!")
+//                return
+//            }
+
+            if (activity.isBlackCheck && chessBloc.piece !is King) {
                 activity.showError("Cannot make a move, you are in check!")
                 return
             }
@@ -148,11 +159,14 @@ class ChessAdapter(
                     prevSelectedChessBloc.updateChessPiece(null)
 
                     // Find the King of the current player
-                    val currentPlayerKing =
-                        findKing(chessAdapter.chessBlocs, activity.isWhiteTurn)
-                    if (currentPlayerKing != null) {
+                    val whitePlayerKing = findKing(chessAdapter.chessBlocs, true)
+                    val blackPlayerKing = findKing(chessAdapter.chessBlocs, false)
+
+                    val currentKing = if (activity.isWhiteTurn){whitePlayerKing}else {blackPlayerKing}
+
+                    if (currentKing != null) {
                         // Check if the current player's King is in check after the move
-                        if (isKingInCheck(chessAdapter.chessBlocs, currentPlayerKing)) {
+                        if (isKingInCheck(chessAdapter.chessBlocs, currentKing)) {
                             // Undo the move
                             prevSelectedChessBloc.updateChessPiece(
                                 prevSelectedChessBlocChessPiece
@@ -164,12 +178,11 @@ class ChessAdapter(
                     }
 
                     // Find the opponent's King
-                    val opponentKing = findKing(chessAdapter.chessBlocs, !activity.isWhiteTurn)
-                    if (opponentKing != null) {
+                    if (blackPlayerKing != null) {
                         // Check if the opponent's King is in check after the move
-                        if (isKingInCheck(chessAdapter.chessBlocs, opponentKing)) {
+                        if (isKingInCheck(chessAdapter.chessBlocs, blackPlayerKing)) {
                             // Check if the opponent's King is in checkmate
-                            if (isCheckmate(chessAdapter.chessBlocs, opponentKing)) {
+                            if (isCheckmate(chessAdapter.chessBlocs, blackPlayerKing)) {
                                 activity.showError("Checkmate! You win!")
                                 // Handle game over logic here (e.g., reset the game or show a win dialog)
                             } else {
@@ -179,8 +192,8 @@ class ChessAdapter(
                     }
 
                     // Update the check and checkmate flags for both players
-                    updateCheckAndCheckmateFlags(currentPlayerKing!!)
-                    updateCheckAndCheckmateFlags(opponentKing!!)
+                    updateCheckAndCheckmateFlags(whitePlayerKing!!, false)
+                    updateCheckAndCheckmateFlags(blackPlayerKing!!, true)
 
                     // Switch turns only if the move is valid
                     activity.isWhiteTurn = !activity.isWhiteTurn
@@ -192,17 +205,31 @@ class ChessAdapter(
             }
         }
 
-        private fun updateCheckAndCheckmateFlags(king: King) {
-            activity.isCheck = isKingInCheck(chessAdapter.chessBlocs, king)
-            activity.isCheckMate = isCheckmate(chessAdapter.chessBlocs, king)
+        private fun updateCheckAndCheckmateFlags(king: King, isOpponent: Boolean) {
+            if (!isOpponent) {
+                activity.isWhiteCheck = isKingInCheck(chessAdapter.chessBlocs, king)
+                activity.isWhiteCheckMate = isCheckmate(chessAdapter.chessBlocs, king)
 
-            // Optionally inform the player if the King is in check or checkmate
-            if (activity.isCheck) {
-                activity.showError("King is in check!")
-            }
-            if (activity.isCheckMate) {
-                activity.showError("Checkmate! Game over.")
-                // Handle game over logic here
+                // Optionally inform the player if the King is in check or checkmate
+                if (activity.isWhiteCheck) {
+                    activity.showError("King is in check!")
+                }
+                if (activity.isWhiteCheckMate) {
+                    activity.showError("Checkmate! Game over.")
+                    // Handle game over logic here
+                }
+            } else {
+                activity.isBlackCheck = isKingInCheck(chessAdapter.chessBlocs, king)
+                activity.isBlackCheckMate = isCheckmate(chessAdapter.chessBlocs, king)
+
+                // Optionally inform the player if the King is in check or checkmate
+                if (activity.isBlackCheck) {
+                    activity.showError("King is in check!")
+                }
+                if (activity.isBlackCheckMate) {
+                    activity.showError("Checkmate! Game over.")
+                    // Handle game over logic here
+                }
             }
         }
 

@@ -16,8 +16,10 @@ class ChessBoarActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var chessAdapter: ChessAdapter
     var isWhiteTurn = true
-    var isCheck = false
-    var isCheckMate = false
+    var isWhiteCheck = false
+    var isWhiteCheckMate = false
+    var isBlackCheck = false
+    var isBlackCheckMate = false
 
     private var timeUp: Long = 300000 // 5 minutes in milliseconds
     private var timeDown: Long = 300000 // 5 minutes in milliseconds
