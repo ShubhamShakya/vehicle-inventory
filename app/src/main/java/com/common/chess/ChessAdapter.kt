@@ -132,6 +132,7 @@ class ChessAdapter(
 
                 if (!canMove) {
                     if (targetChessBloc.piece?.isWhite == prevSelectedChessBloc.piece?.isWhite) {
+                        // problem
                         prevSelectedChessBloc.isSelected = !prevSelectedChessBloc.isSelected
                         targetChessBloc.isSelected = true
                         clearPossibleMoves()
