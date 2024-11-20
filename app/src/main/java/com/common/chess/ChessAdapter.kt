@@ -95,8 +95,17 @@ class ChessAdapter(
 
             if (prevSelectedChessBloc.piece != null) {
                 if (prevSelectedChessBloc.position != chessBloc.position) {
-                    processMove(prevSelectedChessBloc, chessBloc)
-                    clearPossibleMoves()
+
+                    if (prevSelectedChessBloc.piece?.isWhite == chessBloc.piece?.isWhite){
+
+                        prevSelectedChessBloc.isSelected = false
+                        chessBloc.isSelected = true
+
+                    } else {
+                        processMove(prevSelectedChessBloc, chessBloc)
+                        clearPossibleMoves()
+                    }
+
                 } else {
                     // Deselect if the same bloc is clicked
                     chessBloc.isSelected = !chessBloc.isSelected
