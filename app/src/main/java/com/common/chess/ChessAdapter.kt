@@ -88,7 +88,6 @@ class ChessAdapter(
                 if (chessBloc.piece != null && activity.isWhiteTurn == chessBloc.piece?.isWhite) {
                     chessBloc.isSelected = !chessBloc.isSelected
                     showPossibleMoves(chessBloc)
-                    chessAdapter.notifyDataSetChanged()
                 }
                 return
             }
@@ -96,14 +95,13 @@ class ChessAdapter(
             if (prevSelectedChessBloc.piece != null) {
                 if (prevSelectedChessBloc.position != chessBloc.position) {
 
-                    if (prevSelectedChessBloc.piece?.isWhite == chessBloc.piece?.isWhite){
+                    if (prevSelectedChessBloc.piece?.isWhite == chessBloc.piece?.isWhite) {
 
                         prevSelectedChessBloc.isSelected = false
                         chessBloc.isSelected = true
-
+                        showPossibleMoves(chessBloc)
                     } else {
                         processMove(prevSelectedChessBloc, chessBloc)
-                        clearPossibleMoves()
                     }
 
                 } else {
@@ -123,7 +121,7 @@ class ChessAdapter(
                 selectedBloc.piece?.getPossibleMoves(chessAdapter.chessBlocs) ?: return
             possibleMoves.forEach { it.isPossibleMove = true }
 
-            // if possible moves contains isWhite = false , show red circle
+            chessAdapter.notifyDataSetChanged()
         }
 
         private fun clearPossibleMoves() {
@@ -133,81 +131,63 @@ class ChessAdapter(
         private fun processMove(prevSelectedChessBloc: ChessBloc, targetChessBloc: ChessBloc) {
             val possibleBlocMoves =
                 prevSelectedChessBloc.piece?.getPossibleMoves(chessAdapter.chessBlocs)
-            if (possibleBlocMoves?.isNotEmpty() == true) {
-                val canMove = prevSelectedChessBloc.piece?.canMove(
-                    possibleBlocMoves,
-                    targetChessBloc.position
-                ) ?: false
+            val canMove = prevSelectedChessBloc.piece?.canMove(
+                possibleBlocMoves ?: emptyList(),
+                targetChessBloc.position
+            ) ?: false
 
-                if (!canMove) {
-                    if (targetChessBloc.piece?.isWhite == prevSelectedChessBloc.piece?.isWhite) {
-                        // problem
-                        prevSelectedChessBloc.isSelected = !prevSelectedChessBloc.isSelected
-                        targetChessBloc.isSelected = true
-                        clearPossibleMoves()
-                        handleChessBlocClick(targetChessBloc)
-                        return
+            if (possibleBlocMoves?.isNotEmpty() == true || !canMove) {
 
-                        activity.showError("Invalid move: You cannot move to that position. It is your own piece")
-//                        else if (isKingInCheck(chessAdapter.chessBlocs, findKing(chessAdapter.chessBlocs, activity.isWhiteTurn))) {
-//                            activity.showError("Invalid move: You cannot move there as it puts you in check.")
-//                        }
-                    } else {
-                        if (prevSelectedChessBloc.piece is King) {
-                            activity.showError("Invalid move: You cannot move there as it puts you in check.")
-                        }
-                        activity.showError("Invalid move: You cannot move to that position.")
-                    }
-                    prevSelectedChessBloc.isSelected = false
-                    targetChessBloc.isSelected = false
+                val prevSelectedChessBlocChessPiece = prevSelectedChessBloc.piece
+                val targetChessBlocChessPiece = targetChessBloc.piece
+
+                // Move the piece
+                targetChessBloc.updateChessPiece(prevSelectedChessBlocChessPiece)
+                prevSelectedChessBloc.updateChessPiece(null)
+
+                // Find the King of the current player
+                val whitePlayerKing = findKing(chessAdapter.chessBlocs, true)
+                val blackPlayerKing = findKing(chessAdapter.chessBlocs, false)
+
+                val currentKing = if (activity.isWhiteTurn) {
+                    whitePlayerKing
                 } else {
-                    val prevSelectedChessBlocChessPiece = prevSelectedChessBloc.piece
-                    val targetChessBlocChessPiece = targetChessBloc.piece
-
-                    // Move the piece
-                    targetChessBloc.updateChessPiece(prevSelectedChessBlocChessPiece)
-                    prevSelectedChessBloc.updateChessPiece(null)
-
-                    // Find the King of the current player
-                    val whitePlayerKing = findKing(chessAdapter.chessBlocs, true)
-                    val blackPlayerKing = findKing(chessAdapter.chessBlocs, false)
-
-                    val currentKing = if (activity.isWhiteTurn){whitePlayerKing}else {blackPlayerKing}
-
-                    if (currentKing != null) {
-                        // Check if the current player's King is in check after the move
-                        if (isKingInCheck(chessAdapter.chessBlocs, currentKing)) {
-                            // Undo the move
-                            prevSelectedChessBloc.updateChessPiece(
-                                prevSelectedChessBlocChessPiece
-                            )
-                            targetChessBloc.updateChessPiece(targetChessBlocChessPiece)
-                            activity.showError("Invalid move: You cannot move there as it puts you in check.")
-                            return
-                        }
-                    }
-
-                    // Find the opponent's King
-                    if (blackPlayerKing != null) {
-                        // Check if the opponent's King is in check after the move
-                        if (isKingInCheck(chessAdapter.chessBlocs, blackPlayerKing)) {
-                            // Check if the opponent's King is in checkmate
-                            if (isCheckmate(chessAdapter.chessBlocs, blackPlayerKing)) {
-                                activity.showError("Checkmate! You win!")
-                                // Handle game over logic here (e.g., reset the game or show a win dialog)
-                            } else {
-                                activity.showError("The opponent's King is in check!")
-                            }
-                        }
-                    }
-
-                    // Update the check and checkmate flags for both players
-                    updateCheckAndCheckmateFlags(whitePlayerKing!!, false)
-                    updateCheckAndCheckmateFlags(blackPlayerKing!!, true)
-
-                    // Switch turns only if the move is valid
-                    activity.isWhiteTurn = !activity.isWhiteTurn
+                    blackPlayerKing
                 }
+
+                if (currentKing != null) {
+                    // Check if the current player's King is in check after the move
+                    if (isKingInCheck(chessAdapter.chessBlocs, currentKing)) {
+                        // Undo the move
+                        prevSelectedChessBloc.updateChessPiece(
+                            prevSelectedChessBlocChessPiece
+                        )
+                        targetChessBloc.updateChessPiece(targetChessBlocChessPiece)
+                        activity.showError("Invalid move: You cannot move there as it puts you in check.")
+                        return
+                    }
+                }
+
+                // Find the opponent's King
+                if (blackPlayerKing != null) {
+                    // Check if the opponent's King is in check after the move
+                    if (isKingInCheck(chessAdapter.chessBlocs, blackPlayerKing)) {
+                        // Check if the opponent's King is in checkmate
+                        if (isCheckmate(chessAdapter.chessBlocs, blackPlayerKing)) {
+                            activity.showError("Checkmate! You win!")
+                            // Handle game over logic here (e.g., reset the game or show a win dialog)
+                        } else {
+                            activity.showError("The opponent's King is in check!")
+                        }
+                    }
+                }
+
+                // Update the check and checkmate flags for both players
+                updateCheckAndCheckmateFlags(whitePlayerKing!!, false)
+                updateCheckAndCheckmateFlags(blackPlayerKing!!, true)
+
+                // Switch turns only if the move is valid
+                activity.isWhiteTurn = !activity.isWhiteTurn
             } else {
                 prevSelectedChessBloc.isSelected = false
                 targetChessBloc.isSelected = false
