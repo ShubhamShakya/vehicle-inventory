@@ -54,13 +54,13 @@ class ChessAdapter(
 
             // Check for checkmate condition
             if (activity.isWhiteCheckMate) {
-                activity.showError("Cannot make a move, your opponent check!")
+                activity.showError("White cannot make a move, while is in check!")
                 return
             }
 
             // Check for checkmate condition
             if (activity.isBlackCheckMate) {
-                activity.showError("Cannot make a move, you are in checkmate!")
+                activity.showError("Black cannot make a move, black is in check!")
                 return
             }
 
@@ -136,7 +136,7 @@ class ChessAdapter(
                 targetChessBloc.position
             ) ?: false
 
-            if (possibleBlocMoves?.isNotEmpty() == true || !canMove) {
+            if (possibleBlocMoves?.isNotEmpty() == true && canMove) {
 
                 val prevSelectedChessBlocChessPiece = prevSelectedChessBloc.piece
                 val targetChessBlocChessPiece = targetChessBloc.piece
@@ -183,8 +183,12 @@ class ChessAdapter(
                 }
 
                 // Update the check and checkmate flags for both players
-                updateCheckAndCheckmateFlags(whitePlayerKing!!, false)
-                updateCheckAndCheckmateFlags(blackPlayerKing!!, true)
+                if (whitePlayerKing != null) {
+                    updateCheckAndCheckmateFlags(whitePlayerKing, false)
+                }
+                if (blackPlayerKing != null) {
+                    updateCheckAndCheckmateFlags(blackPlayerKing, true)
+                }
 
                 // Switch turns only if the move is valid
                 activity.isWhiteTurn = !activity.isWhiteTurn
@@ -193,6 +197,7 @@ class ChessAdapter(
                 targetChessBloc.isSelected = false
                 activity.showError("Invalid move: You cannot move to that position.")
             }
+            clearPossibleMoves()
         }
 
         private fun updateCheckAndCheckmateFlags(king: King, isOpponent: Boolean) {
