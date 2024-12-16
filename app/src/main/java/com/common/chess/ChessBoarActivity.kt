@@ -5,11 +5,14 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import com.common.chess.Utils.getInitialChessBoard
 import com.common.chess.databinding.ActivityMainBinding
 import com.common.chess.databinding.DialogAdjustTimerBinding
+import com.common.chess.roomdb.ChessDatabase
+import com.common.chess.roomdb.ChessRepository
 
 class ChessBoarActivity : AppCompatActivity() {
 
@@ -30,6 +33,13 @@ class ChessBoarActivity : AppCompatActivity() {
     private var isSpeakerOn = true
     private var isUpTimerRunning = false
     private var isDownTimerRunning = false
+
+    private val chessBoardViewModel: ChessBoardViewModel by viewModels {
+        val application = application
+        val taskDao = ChessDatabase.getDatabase(application).chessDao()
+        val repository = ChessRepository(taskDao)
+        ChessViewModelFactory(application, repository)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

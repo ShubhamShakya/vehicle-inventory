@@ -70,6 +70,11 @@ class ChessAdapter(
 //            }
 
             if (activity.isBlackCheck && chessBloc.piece !is King) {
+                activity.showError("Cannot make a move, black is in check!")
+                return
+            }
+
+            if (activity.isWhiteCheck && chessBloc.piece !is King) {
                 activity.showError("Cannot make a move, you are in check!")
                 return
             }
