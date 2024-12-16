@@ -1,4 +1,4 @@
-package com.common.chess
+package com.common.chess.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.ViewModel

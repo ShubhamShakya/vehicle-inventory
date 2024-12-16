@@ -13,6 +13,8 @@ import com.common.chess.databinding.ActivityMainBinding
 import com.common.chess.databinding.DialogAdjustTimerBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
+import com.common.chess.viewmodel.ChessBoardViewModel
+import com.common.chess.viewmodel.ChessViewModelFactory
 
 class ChessBoarActivity : AppCompatActivity() {
 
