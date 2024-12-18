@@ -1,5 +1,10 @@
 package com.common.chess
 
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import com.common.chess.Utils.getInitialChessBoard
+import java.util.Calendar
+
 data class ChessBloc(val position: Int, val isWhite: Boolean, var piece: ChessPiece? = null, var isSelected: Boolean = false, var isPossibleMove : Boolean = false) {
     fun updateChessPiece(tempPiece: ChessPiece?) {
         tempPiece?.position = position
@@ -7,4 +12,12 @@ data class ChessBloc(val position: Int, val isWhite: Boolean, var piece: ChessPi
         isSelected = false
     }
 
+}
+
+@Entity(tableName = "chess_board")
+data class ChessBoard(val chessBlocs: List<ChessBloc> = getInitialChessBoard()) {
+    @PrimaryKey(autoGenerate = true)
+    private val id: Int = 0
+    private val status: String = "new"
+    private val timestamp: Long = Calendar.getInstance().timeInMillis
 }
