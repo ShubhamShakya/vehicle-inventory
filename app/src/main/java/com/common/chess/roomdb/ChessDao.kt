@@ -12,7 +12,61 @@ import com.common.chess.ChessBoard
 @Dao
 interface ChessDao {
 
-//    @Query("SELECT COUNT(*) FROM notes")
+    @Query("SELECT * FROM chess_board WHERE id = :boardId")
+    fun getChessBoardById(boardId: Int): ChessBoard
+
+    @Query("SELECT * FROM chess_board WHERE id = :boardId")
+    fun getChessBoardByIdLiveData(boardId: Int): LiveData<ChessBoard>
+
+    @Update
+    suspend fun update(chessBoard: ChessBoard)
+
+    /***
+     * check if we have new board then load new board on new game instead of creating new game
+     */
+//    @Query("SELECT COUNT(*) FROM chess_board WHERE status = \"new\"")
+//    suspend fun getNewBoardCount(): Int
+//
+//    @Query("SELECT * FROM chess_board WHERE status = \"new\"")
+//    suspend fun getNewBoard(): ChessBoard
+//
+//    @Query("SELECT * FROM chess_board WHERE status = \"completed\"")
+//    suspend fun getCompletedBoards(): LiveData<ChessBoard>
+//
+//    @Query("SELECT * FROM chess_board WHERE status = \"in-progress\"")
+//    suspend fun getInProgressBoards(): LiveData<ChessBoard>
+//
+//    @Query("SELECT COUNT(*) FROM chess_board WHERE status = \"completed\"")
+//    suspend fun getCompletedBoardCount(): Int
+
+//    @Query("SELECT * FROM chess_board WHERE id = :boardId")
+//    fun getChessBoardById(boardId: Int): ChessBoard
+
+//    @Query("SELECT * FROM chess_board WHERE id = :boardId")
+//    fun getChessBoardByIdLiveData(boardId: Int): LiveData<ChessBoard>
+
+    @Query("SELECT * FROM chess_board WHERE status = :status")
+    suspend fun getBoardsByStatus(status: ChessBoardStatus): List<ChessBoard>
+
+    @Query("SELECT COUNT(*) FROM chess_board WHERE status = :status")
+    suspend fun getBoardCountByStatus(status: ChessBoardStatus): Int
+
+    @Query("SELECT * FROM chess_board WHERE status = :status")
+    fun getBoardsByStatusLiveData(status: ChessBoardStatus): LiveData<List<ChessBoard>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(chessBoard: ChessBoard)
+
+    @Delete
+    suspend fun delete(chessBoard: ChessBoard)
+
+    @Query("DELETE FROM chess_board")
+    suspend fun deleteAllChessBoards()
+
+    @Query("DELETE FROM notes WHERE id = :boardID")
+    suspend fun deleteChessBoardById(boardID: Int)
+
+    //    @Query("SELECT COUNT(*) FROM notes")
 //    suspend fun getNotesCount(): Int
 //
 //    @Query("SELECT * FROM notes")
@@ -35,39 +89,10 @@ interface ChessDao {
 //
 //    @Query("DELETE FROM notes WHERE id = :noteId")
 //    suspend fun deleteNoteById(noteId: Int)
+}
 
-
-    @Query("SELECT * FROM chess_board WHERE id = :boardId")
-    fun getChessBoardById(boardId: Int): ChessBoard
-
-    @Query("SELECT * FROM chess_board WHERE id = :boardId")
-    fun getChessBoardByIdLiveData(boardId: Int): LiveData<ChessBoard>
-
-    @Update
-    suspend fun update(chessBoard: ChessBoard)
-
-    /***
-     * check if we have new board then load new board on new game instead of creating new game
-     */
-    @Query("SELECT COUNT(*) FROM chess_board WHERE status = \"new\"")
-    suspend fun getNewBoardCount(): Int
-
-    @Query("SELECT * FROM chess_board WHERE status = \"new\"")
-    suspend fun getNewBoard(): ChessBoard
-
-    @Query("SELECT * FROM chess_board WHERE status = \"new\"")
-    suspend fun getNewBoardLiveData(): LiveData<ChessBoard>
-
-    @Query("SELECT * FROM chess_board WHERE status = \"completed\"")
-    suspend fun getCompletedBoards(): LiveData<ChessBoard>
-
-    @Query("SELECT * FROM chess_board WHERE status = \"in-progress\"")
-    suspend fun getInProgressBoards(): LiveData<ChessBoard>
-
-    @Query("SELECT COUNT(*) FROM chess_board WHERE status = \"completed\"")
-    suspend fun getCompletedBoardCount(): Int
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(chessBoard: ChessBoard)
-
+enum class ChessBoardStatus {
+    NEW,
+    IN_PROGRESS,
+    COMPLETED
 }

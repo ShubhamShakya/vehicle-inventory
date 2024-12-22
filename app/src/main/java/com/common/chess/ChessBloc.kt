@@ -3,6 +3,7 @@ package com.common.chess
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.common.chess.Utils.getInitialChessBoard
+import com.common.chess.roomdb.ChessBoardStatus
 import java.util.Calendar
 
 data class ChessBloc(val position: Int, val isWhite: Boolean, var piece: ChessPiece? = null, var isSelected: Boolean = false, var isPossibleMove : Boolean = false) {
@@ -18,6 +19,6 @@ data class ChessBloc(val position: Int, val isWhite: Boolean, var piece: ChessPi
 data class ChessBoard(val chessBlocs: List<ChessBloc> = getInitialChessBoard()) {
     @PrimaryKey(autoGenerate = true)
     private val id: Int = 0
-    private val status: String = "new"
+    private val status: ChessBoardStatus = ChessBoardStatus.NEW
     private val timestamp: Long = Calendar.getInstance().timeInMillis
 }

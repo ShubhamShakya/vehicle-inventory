@@ -1,39 +1,77 @@
 package com.common.chess.roomdb
 
 import androidx.lifecycle.LiveData
+import com.common.chess.ChessBoard
 
 class ChessRepository(private val chessDao: ChessDao) {
 
-    suspend fun addNote(chessData: ChessData) {
-        chessDao.insert(chessData)
+    fun getChessBoardById(boardId: Int): ChessBoard {
+        return chessDao.getChessBoardById(boardId)
     }
 
-    suspend fun removeNote(chessData: ChessData) {
-        chessDao.delete(chessData)
+    suspend fun update(chessBoard: ChessBoard) {
+        chessDao.update(chessBoard)
     }
 
-    suspend fun removeNoteById(noteId: Int) {
-        chessDao.deleteNoteById(noteId)
+    suspend fun getBoardCountByStatus(status: ChessBoardStatus): Int {
+        return chessDao.getBoardCountByStatus(status)
     }
 
-    suspend fun update(note: ChessData) {
-        chessDao.update(note)
+    suspend fun getBoardsByStatus(status: ChessBoardStatus): List<ChessBoard> {
+        return chessDao.getBoardsByStatus(status)
     }
 
-    suspend fun removeAllNotes() {
-        chessDao.removeAllNotes()
+    fun getBoardsByStatusLiveData(status: ChessBoardStatus): LiveData<List<ChessBoard>> {
+        return chessDao.getBoardsByStatusLiveData(status)
     }
 
-    fun getAllNotes(): LiveData<List<ChessData>> {
-        return chessDao.getAllNotes()
+    suspend fun insert(chessBoard: ChessBoard) {
+        chessDao.insert(chessBoard)
+
     }
 
-    fun getPieceById(noteId: Int): LiveData<ChessData> {
-        return chessDao.getNoteById(noteId)
+    suspend fun deleteAllChessBoards() {
+        chessDao.deleteAllChessBoards()
     }
 
-    // Function to get notes count as an Int
-    suspend fun getPieceCount(): Int {
-        return chessDao.getNotesCount()
+    suspend fun deleteChessBoard(chessBoard: ChessBoard) {
+        chessDao.delete(chessBoard)
     }
+
+    suspend fun deleteChessBoardById(noteId: Int) {
+        chessDao.deleteChessBoardById(noteId)
+    }
+
+//    suspend fun addNote(chessData: ChessData) {
+//        chessDao.insert(chessData)
+//    }
+//
+//    suspend fun removeNote(chessData: ChessData) {
+//        chessDao.delete(chessData)
+//    }
+//
+//    suspend fun removeNoteById(noteId: Int) {
+//        chessDao.deleteNoteById(noteId)
+//    }
+//
+//    suspend fun update(note: ChessData) {
+//        chessDao.update(note)
+//    }
+//
+//    suspend fun removeAllNotes() {
+//        chessDao.removeAllNotes()
+//    }
+//
+//    fun getAllNotes(): LiveData<List<ChessData>> {
+//        return chessDao.getAllNotes()
+//    }
+//
+//    fun getPieceById(noteId: Int): LiveData<ChessData> {
+//        return chessDao.getNoteById(noteId)
+//    }
+//
+//    // Function to get notes count as an Int
+//    suspend fun getPieceCount(): Int {
+//        return chessDao.getNotesCount()
+//    }
 }
