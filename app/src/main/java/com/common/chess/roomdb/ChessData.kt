@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import java.util.Date
 
-@Entity(tableName = "notes")
+@Entity(tableName = "chess")
 data class ChessData(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val title: String,

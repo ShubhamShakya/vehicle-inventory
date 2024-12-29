@@ -5,6 +5,10 @@ import com.common.chess.ChessBoard
 
 class ChessRepository(private val chessDao: ChessDao) {
 
+    suspend fun getBoardCount(): Int {
+        return chessDao.getBoardCount()
+    }
+
     fun getChessBoardById(boardId: Int): ChessBoard {
         return chessDao.getChessBoardById(boardId)
     }
@@ -38,8 +42,8 @@ class ChessRepository(private val chessDao: ChessDao) {
         chessDao.delete(chessBoard)
     }
 
-    suspend fun deleteChessBoardById(noteId: Int) {
-        chessDao.deleteChessBoardById(noteId)
+    suspend fun deleteChessBoardById(boardId: Int) {
+        chessDao.deleteChessBoardById(boardId)
     }
 
 //    suspend fun addNote(chessData: ChessData) {

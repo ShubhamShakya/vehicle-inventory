@@ -1,4 +1,4 @@
-package com.common.chess
+package com.common.chess.utils
 
 import android.os.SystemClock
 import android.view.View

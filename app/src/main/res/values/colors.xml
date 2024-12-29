@@ -4,7 +4,225 @@
     <color name="white">#FFFFFFFF</color>
 
     <color name="cream">#D2B48C</color>
-    <color name="brown">#8B4513</color>
+    <color name="actionbar_color">#8B4513</color>
 
-    <color name="grey_color">#696969</color>
+
+    <color name="grey_light">@color/divider_light_gray_new</color>
+    <color name="grey_color">@color/hint_color_new</color>
+    <color name="bt_very_light_gray">@color/hint_color_new</color>
+
+    <color name="special_grey">#f6f6f6</color>
+
+    <color name="user_name_text">@color/off_white_new</color>
+    <color name="heading_text">@color/label_color_new</color>
+    <color name="white_light3">@color/off_white_new</color>
+
+    <color name="blue_color">@color/text_color_black_new</color>
+    <color name="view_trip_detail">@color/divider_light_gray_new</color>
+    <color name="text_color_blue1">@color/title_color_new</color>
+    <color name="black_dark">@color/text_color_black_new</color>
+    <color name="bt_light_gray">@color/hint_color_new</color>
+    <color name="text_color_black">@color/text_color_black_new</color>
+    <color name="black_30">@color/hint_color_new</color>
+    <color name="black_100">@color/text_color_black_new</color>
+    <color name="black_80">@color/label_color_new</color>
+    <color name="picker_button_background">@color/white_new</color>
+    <color name="defaultContentColor">@color/text_color_black_new</color>
+    <color name="pressed_bg">@color/hint_color_new</color>
+    <color name="black_transparent_2">#26444444</color>
+
+    <color name="colorPrimary">@color/theme_color_new</color>
+
+    <color name="edit_text_color">@color/hint_color_new</color>
+    <color name="search_address_label_color">@color/hint_color_new</color>
+    <color name="title_color_code">@color/hint_color_new</color>
+    <color name="grey_carla">@color/title_color_new</color>
+    <color name="counter_text_bg1">@color/theme_color_new</color>
+    <color name="black_dark1">@color/hint_color_new</color>
+    <color name="white_light">@color/off_white_new  </color>
+    <color name="white_light1">@color/white_new</color>
+    <color name="signin_button1">@color/theme_color_new</color>
+    <color name="label_color">@color/label_color_new</color>
+    <color name="hint_text_color">@color/hint_color_new</color>
+    <color name="light_grey">@color/hint_color_new</color>
+    <color name="light_black">@color/label_color_new</color>
+    <color name="grey_line_color">@color/divider_light_gray_new</color>
+    <color name="colorText">@color/text_color_black_new</color>
+    <color name="white_light2">@color/white_new</color>
+    <color name="permanent_white">#ffffff</color>
+    <color name="permanent_black">#000000</color>
+
+
+
+    <!--stepper colors-->
+    <color name="vertical_stepper_form_background_color_disabled_elements">@color/hint_color_new</color>
+    <color name="vertical_stepper_form_background_color_cancel_button">@color/hint_color_new</color>
+    <color name="vertical_stepper_form_background_color_cancel_button_pressed">@color/hint_color_new</color>
+    <color name="vertical_stepper_form_background_color_bottom_navigation">@color/off_white_new</color>
+    <color name="vertical_stepper_form_text_color_circle">@color/white_new</color>
+    <color name="vertical_stepper_form_text_color_title">@color/user_name_text</color>
+    <color name="vertical_stepper_form_text_color_subtitle">@color/hint_color_new</color>
+    <color name="vertical_stepper_form_text_color_next_button">@color/white_new</color>
+    <color name="vertical_stepper_form_text_color_next_button_pressed">@color/white_new</color>
+    <color name="color_primary">#3F51B5</color>
+    <color name="color_primary_dark">#303F9F</color>
+    <color name="color_accent">#FF4081</color>
+    <color name="color_button_normal">#00bfff</color>
+    <color name="vertical_stepper_form_text_color_cancel_button">@color/white_new</color>
+    <color name="vertical_stepper_form_text_color_cancel_button_pressed">@color/white_new</color>
+
+    <color name="splash_black">@color/text_color_black_new</color>
+    <color name="nearTransparent">#44000000</color>
+    <color name="picker_default_divider_color">@color/transparent</color>
+
+    <color name="picker_button_background_innactive">@color/divider_light_gray_new</color>
+    <color name="picker_default_text_color">@color/hint_color_new</color>
+    <color name="picker_default_selected_text_color">@color/text_color_black_new</color>
+    <color name="picker_default_selector_color">@color/hint_color_new</color>
+
+
+    <color name="white_transparent">@color/hint_color_new</color>
+    <color name="dark_green">#001B91E0</color>
+    <color name="grey_dark">@color/hint_color_new</color>
+    <color name="black_light">@color/title_color_new</color>
+    <color name="label_color_30">@color/hint_color_new</color>
+    <color name="label_color_80">@color/label_color_new</color>
+
+    <color name="unverified_border">#22000000</color>
+
+    <color name="proswipebtn_translucent_white">@color/hint_color_new</color>
+    <color name="proswipebtn_disabled_grey">@color/label_color</color>
+
+    <color name="bt_black">@color/label_color_new</color>
+    <!--  <color name="dark_blue">#006699</color>
+    <color name="sena_light_blue">#66c1dc</color>
+     <color name="blue_color">#006699</color>-->
+    <color name="fare_bg">#27E190</color>
+    <color name="colorAccent">#DF8824</color>
+    <color name="colorPrimaryDark">#14253c</color>
+
+    <color name="picker_background">#66c1dc</color>
+    <color name="picker_button_background_selected">#66c1dc</color>
+
+    <!--<color name="list_divider">#d9d9d9</color>-->
+
+    <color name="defaultBorderFlagColor">@color/transparent</color>
+    <color name="color_call">#6fdd3a</color>
+
+    <color name="hint_color">@color/hint_color_new</color>
+
+
+    <color name="transparent">#00ffffff</color>
+
+    <color name="orange_light">#ffffbb33</color>
+    <color name="green_wallet">#228B22</color>
+    <color name="black_partial_transparent">#33000000</color>
+    <color name="partial_transparent">#AA000000</color>
+    <color name="blue_dark">#FF0000FF</color>
+
+    <color name="red_light">#ffff4444</color>
+    <color name="red_new">#EF3709</color>
+
+
+
+
+
+    <color name="plus_bg">@color/off_white_new</color>
+    <color name="minus_bg">@color/off_white_new</color>
+    <color name="plus_text">#175F18</color>
+    <color name="minus_text">#780705</color>
+
+    <!-- <color name="picker_background">#3F51B5</color>
+     <color name="picker_button_background_selected">#3F51B5</color>
+     <color name="picker_button_background">@color/white</color>
+     <color name="picker_button_background_innactive">#BDBDBD</color>
+     <color name="picker_default_text_color">#999</color>
+     <color name="picker_default_selected_text_color">@color/black</color>
+     <color name="picker_default_selector_color">#646464</color>-->
+    <!--stepper colors-->
+    <color name="vertical_stepper_form_background_color_next_button">#1976d2</color>
+    <color name="vertical_stepper_form_background_color_next_button_pressed">#004ba0</color>
+    <color name="vertical_stepper_form_text_color_error_message">#af1212</color>
+
+    <color name="redDark">#AC0000</color>
+    <color name="greenLight">#25AD35</color>
+    <color name="linkedin">#0072b9</color>
+
+    <!--    wallet viewholder colors-->
+    <color name="wallet_odd">#faf8fd</color>
+    <color name="wallet_even">#ededed</color>
+
+    <color name="default_color">#97CC97</color>
+
+    <!--    new defined colors-->
+    <color name="title_color_new">#3c3c44</color>
+    <color name="label_color_new">#1b1b24</color>
+    <color name="text_color_black_new">#000000</color>
+    <color name="white_new">#FFFFFF</color>
+    <color name="off_white_new">#f3f4f7</color>
+    <color name="button_bg_new">#1D3557</color>
+    <color name="divider_light_gray_new">#d2d2d2</color>
+    <color name="theme_color_new">#1D3557</color>
+    <color name="hint_color_new">#696969</color>
+
+
+    <!--    Miscellaneous colors-->
+    <color name="red_update">#E93F52</color>
+    <color name="activity_light_blue">#ff01acfa</color>
+    <color name="distance">#e68c04</color>
+    <color name="blue_color1">#00b9e1</color>
+    <color name="bottom_botton_back_color">#FCE303</color>
+    <!--  <color name="red_update">#66c1dc</color>-->
+    <color name="green">#25dc8b</color>
+
+
+    <!-- Reds -->
+    <color name="red">#FF0000</color>
+    <color name="dark_red">#8B0000</color>
+
+    <!-- Greens -->
+    <color name="green_light">#90EE90</color>
+    <color name="light_green">#32CD32</color>
+    <color name="olive">#808000</color>
+
+    <!-- Blues -->
+    <color name="blue">#0000FF</color>
+    <color name="light_blue">#ADD8E6</color>
+    <color name="dark_blue">#00008B</color>
+
+    <!-- Purples -->
+    <color name="purple">#800080</color>
+    <color name="light_purple">#DDA0DD</color>
+    <color name="magenta">#FF00FF</color>
+
+    <!-- Yellows -->
+    <color name="yellow">#FFFF00</color>
+    <color name="yellow_color">#FFD700</color>
+
+    <!-- Oranges -->
+    <color name="orange">#FFA500</color>
+    <color name="dark_orange">#FF8C00</color>
+
+    <!-- Pinks -->
+    <color name="pink">#FFC0CB</color>
+    <color name="light_pink">#FFB6C1</color>
+
+    <!-- Cyan and Teal -->
+    <color name="cyan">#00FFFF</color>
+    <color name="teal">#008080</color>
+
+    <!-- Browns -->
+    <color name="brown">#A52A2A</color>
+    <color name="light_brown">#D2B48C</color>
+
+    <!-- Grays -->
+    <color name="gray">#808080</color>
+    <color name="dark_gray">#A9A9A9</color>
+    <color name="silver">#C0C0C0</color>
+
+    <!-- Miscellaneous Shades -->
+    <color name="gold">#FFD700</color>
+    <color name="violet">#EE82EE</color>
+    <color name="sky_blue">#87CEEB</color>
+    <color name="lime_green">#32CD32</color>
 </resources>

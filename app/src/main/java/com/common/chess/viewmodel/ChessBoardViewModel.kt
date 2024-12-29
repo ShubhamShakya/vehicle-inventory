@@ -15,6 +15,10 @@ class ChessBoardViewModel(application: Application, private val repository: Ches
 
 //    val notesList: LiveData<List<ChessData>> = repository.getAllNotes()
 
+    suspend fun getBoardCount(): Int {
+        return repository.getBoardCount()
+    }
+
     fun getChessBoardById(boardId: Int): ChessBoard {
         return repository.getChessBoardById(boardId)
     }

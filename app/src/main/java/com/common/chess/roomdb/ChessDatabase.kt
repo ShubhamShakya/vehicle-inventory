@@ -20,7 +20,7 @@ abstract class ChessDatabase : RoomDatabase() {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     ChessDatabase::class.java,
-                    "notes_database"
+                    "chess_database"
                 ).build()
                 INSTANCE = instance
                 instance

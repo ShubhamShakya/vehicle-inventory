@@ -45,6 +45,9 @@ interface ChessDao {
 //    @Query("SELECT * FROM chess_board WHERE id = :boardId")
 //    fun getChessBoardByIdLiveData(boardId: Int): LiveData<ChessBoard>
 
+    @Query("SELECT COUNT(*) FROM chess_board")
+    suspend fun getBoardCount(): Int
+
     @Query("SELECT * FROM chess_board WHERE status = :status")
     suspend fun getBoardsByStatus(status: ChessBoardStatus): List<ChessBoard>
 
@@ -63,7 +66,7 @@ interface ChessDao {
     @Query("DELETE FROM chess_board")
     suspend fun deleteAllChessBoards()
 
-    @Query("DELETE FROM notes WHERE id = :boardID")
+    @Query("DELETE FROM chess WHERE id = :boardID")
     suspend fun deleteChessBoardById(boardID: Int)
 
     //    @Query("SELECT COUNT(*) FROM notes")

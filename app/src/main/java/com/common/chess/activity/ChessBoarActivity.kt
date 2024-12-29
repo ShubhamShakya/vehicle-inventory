@@ -1,4 +1,4 @@
-package com.common.chess
+package com.common.chess.activity
 
 import android.app.AlertDialog
 import android.os.Bundle
@@ -6,9 +6,10 @@ import android.os.CountDownTimer
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
-import com.common.chess.Utils.getInitialChessBoard
+import com.common.chess.ChessAdapter
+import com.common.chess.EqualHeightItemDecoration
+import com.common.chess.utils.Utils.getInitialChessBoard
 import com.common.chess.databinding.ActivityMainBinding
 import com.common.chess.databinding.DialogAdjustTimerBinding
 import com.common.chess.roomdb.ChessDatabase
@@ -16,7 +17,7 @@ import com.common.chess.roomdb.ChessRepository
 import com.common.chess.viewmodel.ChessBoardViewModel
 import com.common.chess.viewmodel.ChessViewModelFactory
 
-class ChessBoarActivity : AppCompatActivity() {
+class ChessBoarActivity : BaseCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var chessAdapter: ChessAdapter

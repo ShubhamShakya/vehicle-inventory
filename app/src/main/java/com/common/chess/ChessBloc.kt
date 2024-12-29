@@ -2,7 +2,7 @@ package com.common.chess
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.common.chess.Utils.getInitialChessBoard
+import com.common.chess.utils.Utils.getInitialChessBoard
 import com.common.chess.roomdb.ChessBoardStatus
 import java.util.Calendar
 

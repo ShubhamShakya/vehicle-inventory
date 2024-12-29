@@ -6,8 +6,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.common.chess.Utils.getChessBlocBackground
+import com.common.chess.utils.Utils.getChessBlocBackground
+import com.common.chess.activity.ChessBoarActivity
 import com.common.chess.databinding.LayoutChessBlocBinding
+import com.common.chess.utils.Utils
+import com.common.chess.utils.setSafeOnClickListener
 
 @SuppressLint("NotifyDataSetChanged")
 class ChessAdapter(

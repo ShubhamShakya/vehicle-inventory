@@ -1,6 +1,15 @@
-package com.common.chess
+package com.common.chess.utils
 
 import android.view.View
+import com.common.chess.Bishop
+import com.common.chess.ChessBloc
+import com.common.chess.ChessPiece
+import com.common.chess.King
+import com.common.chess.Knight
+import com.common.chess.Pawn
+import com.common.chess.Queen
+import com.common.chess.R
+import com.common.chess.Rook
 
 object Utils {
 
