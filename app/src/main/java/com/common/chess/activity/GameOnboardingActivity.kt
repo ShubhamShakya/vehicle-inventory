@@ -1,7 +1,10 @@
 package com.common.chess.activity
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.viewModels
+import com.common.chess.ChessBoard
 import com.common.chess.databinding.ActivityGameOnboardingBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
@@ -23,8 +26,11 @@ class GameOnboardingActivity : BaseCompatActivity() {
         binding = ActivityGameOnboardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-
+        binding.tvNewGame.setOnClickListener {
+            chessBoardViewModel.addChessBoard(ChessBoard())
+            val intent = Intent(this, ChessBoarActivity::class.java)
+            startActivity(intent)
+            Log.d("GameOnboardingActivity", "New Game button clicked")
+        }
     }
-
-
 }
