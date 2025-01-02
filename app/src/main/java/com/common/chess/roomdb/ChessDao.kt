@@ -66,7 +66,7 @@ interface ChessDao {
     @Query("DELETE FROM chess_board")
     suspend fun deleteAllChessBoards()
 
-    @Query("DELETE FROM chess WHERE id = :boardID")
+    @Query("DELETE FROM chess_board WHERE id = :boardID")
     suspend fun deleteChessBoardById(boardID: Int)
 
     //    @Query("SELECT COUNT(*) FROM notes")

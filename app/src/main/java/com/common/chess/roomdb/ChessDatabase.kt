@@ -5,8 +5,9 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import com.common.chess.ChessBoard
 
-@Database(entities = [ChessData::class], version = 1, exportSchema = false)
+@Database(entities = [ChessBoard::class], version = 1, exportSchema = false)
 @TypeConverters(Converters::class)
 abstract class ChessDatabase : RoomDatabase() {
     abstract fun chessDao(): ChessDao
