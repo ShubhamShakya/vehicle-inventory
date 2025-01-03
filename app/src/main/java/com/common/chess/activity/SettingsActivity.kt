@@ -105,11 +105,11 @@ class SettingsActivity : BaseCompatActivity(), SettingsAdapter.OnItemClickListen
             }
 
             getString(R.string.privacy_policy) -> {
-                openWebActivity("https://privacypolicappandroidne.netlify.app")
+                openWebActivity("https://chessprivacy.netlify.app")
             }
 
             getString(R.string.about) -> {
-                openWebActivity("https://aboutnotes.netlify.app")
+                openWebActivity("https://chessabout.netlify.app")
             }
 
             // Handle other settings here...

@@ -4,7 +4,7 @@
     <color name="white">#FFFFFFFF</color>
 
     <color name="cream">#D2B48C</color>
-    <color name="actionbar_color">#8B4513</color>
+    <color name="actionbar_color">#8A4A20</color>
 
 
     <color name="grey_light">@color/divider_light_gray_new</color>

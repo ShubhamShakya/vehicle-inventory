@@ -32,5 +32,10 @@ class GameOnboardingActivity : BaseCompatActivity() {
             startActivity(intent)
             Log.d("GameOnboardingActivity", "New Game button clicked")
         }
+
+        binding.tvSettings.setOnClickListener {
+            val intent = Intent(this, SettingsActivity::class.java)
+            startActivity(intent)
+        }
     }
 }
