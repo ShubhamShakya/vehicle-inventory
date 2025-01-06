@@ -17,20 +17,6 @@
     <color name="heading_text">@color/label_color_new</color>
     <color name="white_light3">@color/off_white_new</color>
 
-    <color name="blue_color">@color/text_color_black_new</color>
-    <color name="view_trip_detail">@color/divider_light_gray_new</color>
-    <color name="text_color_blue1">@color/title_color_new</color>
-    <color name="black_dark">@color/text_color_black_new</color>
-    <color name="bt_light_gray">@color/hint_color_new</color>
-    <color name="text_color_black">@color/text_color_black_new</color>
-    <color name="black_30">@color/hint_color_new</color>
-    <color name="black_100">@color/text_color_black_new</color>
-    <color name="black_80">@color/label_color_new</color>
-    <color name="picker_button_background">@color/white_new</color>
-    <color name="defaultContentColor">@color/text_color_black_new</color>
-    <color name="pressed_bg">@color/hint_color_new</color>
-    <color name="black_transparent_2">#26444444</color>
-
     <color name="colorPrimary">@color/theme_color_new</color>
 
     <color name="edit_text_color">@color/hint_color_new</color>
@@ -38,7 +24,6 @@
     <color name="title_color_code">@color/hint_color_new</color>
     <color name="grey_carla">@color/title_color_new</color>
     <color name="counter_text_bg1">@color/theme_color_new</color>
-    <color name="black_dark1">@color/hint_color_new</color>
     <color name="white_light">@color/off_white_new  </color>
     <color name="white_light1">@color/white_new</color>
     <color name="signin_button1">@color/theme_color_new</color>
@@ -71,27 +56,8 @@
     <color name="vertical_stepper_form_text_color_cancel_button">@color/white_new</color>
     <color name="vertical_stepper_form_text_color_cancel_button_pressed">@color/white_new</color>
 
-    <color name="splash_black">@color/text_color_black_new</color>
-    <color name="nearTransparent">#44000000</color>
-    <color name="picker_default_divider_color">@color/transparent</color>
-
-    <color name="picker_button_background_innactive">@color/divider_light_gray_new</color>
-    <color name="picker_default_text_color">@color/hint_color_new</color>
-    <color name="picker_default_selected_text_color">@color/text_color_black_new</color>
-    <color name="picker_default_selector_color">@color/hint_color_new</color>
-
-
-    <color name="white_transparent">@color/hint_color_new</color>
-    <color name="dark_green">#001B91E0</color>
-    <color name="grey_dark">@color/hint_color_new</color>
-    <color name="black_light">@color/title_color_new</color>
-    <color name="label_color_30">@color/hint_color_new</color>
-    <color name="label_color_80">@color/label_color_new</color>
 
     <color name="unverified_border">#22000000</color>
-
-    <color name="proswipebtn_translucent_white">@color/hint_color_new</color>
-    <color name="proswipebtn_disabled_grey">@color/label_color</color>
 
     <color name="bt_black">@color/label_color_new</color>
     <!--  <color name="dark_blue">#006699</color>
@@ -99,7 +65,8 @@
      <color name="blue_color">#006699</color>-->
     <color name="fare_bg">#27E190</color>
     <color name="colorAccent">#DF8824</color>
-    <color name="colorPrimaryDark">#14253c</color>
+    <color name="colorStatusBar">@color/actionbar_color</color>
+    <color name="colorNavigationBar">#682D06</color>
 
     <color name="picker_background">#66c1dc</color>
     <color name="picker_button_background_selected">#66c1dc</color>

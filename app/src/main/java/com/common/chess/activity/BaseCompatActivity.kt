@@ -2,15 +2,24 @@ package com.common.chess.activity
 
 import android.content.Intent
 import android.content.pm.ResolveInfo
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
+import com.common.chess.R
 import com.common.chess.settingsModule.PreferenceHelper
 
 open class BaseCompatActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            window.statusBarColor = ContextCompat.getColor(this, R.color.colorStatusBar)
+            window.navigationBarColor = ContextCompat.getColor(this, R.color.colorNavigationBar)
+        }
+
         // Apply theme before calling super.onCreate() or setContentView()
         val isDarkModeEnabled = PreferenceHelper.isDarkModeEnabled(this)
         val mode = if (isDarkModeEnabled) {

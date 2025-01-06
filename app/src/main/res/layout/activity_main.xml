@@ -10,48 +10,140 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/actionbar_color"
         android:fitsSystemWindows="true">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize" />
+            android:layout_height="?attr/actionBarSize"
+            app:titleTextColor="@color/white" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white"
+        android:background="@drawable/wood_background"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="32dp"
+            android:background="@color/dark_gray"
+            android:padding="4dp"
+            android:text="00:00"
+            android:textColor="@color/hint_color"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toTopOf="@id/layoutChessBoard"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="0dp"
             android:id="@+id/layoutChessBoard"
+            android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="#654321"
+            app:layout_constraintBottom_toTopOf="@id/bottomStrip"
+            app:layout_constraintDimensionRatio="H,1:1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintDimensionRatio="H,1:1">
+            app:layout_constraintTop_toTopOf="parent">
 
             <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvChessBoard"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
-                android:id="@+id/rvChessBoard"
-                tools:listitem="@layout/layout_chess_bloc"
-                app:spanCount="8"
-                tools:itemCount="64"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"/>
+                app:spanCount="8"
+                tools:itemCount="64"
+                tools:listitem="@layout/layout_chess_bloc" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="32dp"
+            android:background="@color/dark_gray"
+            android:padding="4dp"
+            android:text="00:00"
+            android:textColor="@color/hint_color"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toTopOf="@id/bottomStrip"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layoutChessBoard" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bottomStrip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/grey_color"
+            android:padding="8dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageView
+                android:id="@+id/ivReset"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@string/reset"
+                android:src="@drawable/ic_options"
+                android:tint="@color/white_light3"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/ivPlayPause"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/white_light3" />
+
+            <ImageView
+                android:id="@+id/ivPlayPause"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@string/pause"
+                android:src="@drawable/ic_options"
+                android:tint="@color/white_light3"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/ivTimer"
+                app:layout_constraintStart_toEndOf="@id/ivReset"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/white_light3" />
+
+            <ImageView
+                android:id="@+id/ivTimer"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@string/stopwatch"
+                android:src="@drawable/ic_back"
+                android:tint="@color/white_light3"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/ivSpeaker"
+                app:layout_constraintStart_toEndOf="@id/ivPlayPause"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/white_light3" />
+
+            <ImageView
+                android:id="@+id/ivSpeaker"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@string/speaker"
+                android:src="@drawable/ic_forward"
+                android:tint="@color/white_light3"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/ivTimer"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/white_light3" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

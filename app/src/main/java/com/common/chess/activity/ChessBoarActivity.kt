@@ -1,19 +1,22 @@
 package com.common.chess.activity
 
 import android.app.AlertDialog
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import com.common.chess.ChessAdapter
 import com.common.chess.EqualHeightItemDecoration
-import com.common.chess.utils.Utils.getInitialChessBoard
+import com.common.chess.R
 import com.common.chess.databinding.ActivityMainBinding
 import com.common.chess.databinding.DialogAdjustTimerBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
+import com.common.chess.utils.Utils.getInitialChessBoard
 import com.common.chess.viewmodel.ChessBoardViewModel
 import com.common.chess.viewmodel.ChessViewModelFactory
 
@@ -57,7 +60,6 @@ class ChessBoarActivity : BaseCompatActivity() {
             adapter = chessAdapter
             overScrollMode = View.OVER_SCROLL_NEVER
         }
-
     }
 
     fun showError(errorMessage: String) {
