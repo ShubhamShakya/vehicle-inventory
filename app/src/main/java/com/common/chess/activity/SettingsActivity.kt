@@ -57,12 +57,12 @@ class SettingsActivity : BaseCompatActivity(), SettingsAdapter.OnItemClickListen
         val isDarkModeEnabled = PreferenceHelper.isDarkModeEnabled(this)
 
         val settingsList = listOf(
-            SettingsItem(
+/*            SettingsItem(
                 R.drawable.theme,
                 title = getString(R.string.dark_mode),
                 description = getString(R.string.enable_dark_mode),
                 isChecked = isDarkModeEnabled
-            ), SettingsItem(
+            ),*/ SettingsItem(
                 R.drawable.ic_delete,
                 title = getString(R.string.clear_all_games),
                 description = null
