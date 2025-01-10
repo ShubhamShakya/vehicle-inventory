@@ -53,6 +53,8 @@ class ChessBoarActivity : BaseCompatActivity() {
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
 
+        resetTime()
+
         chessAdapter = ChessAdapter(this, getInitialChessBoard())
         binding.rvChessBoard.apply {
             layoutManager = GridLayoutManager(this@ChessBoarActivity, 8)
@@ -66,30 +68,30 @@ class ChessBoarActivity : BaseCompatActivity() {
         Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
     }
 
-    private fun startUpTimer() {
+    fun startUpTimer() {
         timerUp = object : CountDownTimer(timeUp, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 timeUp = millisUntilFinished
-//                binding.tvTimeUp.text = formatTime(timeUp)
+                binding.tvTimeUp.text = formatTime(timeUp)
             }
 
             override fun onFinish() {
-//                binding.tvTimeUp.text = getString(R.string.time_s_up)
+                binding.tvTimeUp.text = getString(R.string.time_s_up)
                 isUpTimerRunning = false
             }
         }.start()
         isUpTimerRunning = true
     }
 
-    private fun startDownTimer() {
+    fun startDownTimer() {
         timerDown = object : CountDownTimer(timeDown, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 timeDown = millisUntilFinished
-//                binding.tvTimeDown.text = formatTime(timeDown)
+                binding.tvTimeDown.text = formatTime(timeDown)
             }
 
             override fun onFinish() {
-//                binding.tvTimeDown.text = getString(R.string.time_s_up)
+                binding.tvTimeDown.text = getString(R.string.time_s_up)
                 isDownTimerRunning = false
             }
         }.start()
@@ -133,8 +135,8 @@ class ChessBoarActivity : BaseCompatActivity() {
             if (totalMillis > 0) {
                 timeUp = totalMillis
                 timeDown = totalMillis
-//                binding.tvTimeUp.text = formatTime(timeUp)
-//                binding.tvTimeDown.text = formatTime(timeDown)
+                binding.tvTimeUp.text = formatTime(timeUp)
+                binding.tvTimeDown.text = formatTime(timeDown)
                 dialog.dismiss()
             } else {
                 Toast.makeText(this, "Please enter valid time values", Toast.LENGTH_SHORT).show()
@@ -145,8 +147,8 @@ class ChessBoarActivity : BaseCompatActivity() {
     private fun resetTime() {
         timeUp = 300000 // reset to 5 minutes
         timeDown = 300000 // reset to 5 minutes
-//        binding.tvTimeUp.text = formatTime(timeUp)
-//        binding.tvTimeDown.text = formatTime(timeDown)
+        binding.tvTimeUp.text = formatTime(timeUp)
+        binding.tvTimeDown.text = formatTime(timeDown)
         pauseUpTimer()
         pauseDownTimer()
     }
@@ -157,12 +159,12 @@ class ChessBoarActivity : BaseCompatActivity() {
         return String.format("%02d:%02d", minutes, seconds)
     }
 
-    private fun pauseUpTimer() {
+    fun pauseUpTimer() {
         timerUp?.cancel()
         isUpTimerRunning = false
     }
 
-    private fun pauseDownTimer() {
+    fun pauseDownTimer() {
         timerDown?.cancel()
         isDownTimerRunning = false
     }

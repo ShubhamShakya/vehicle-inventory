@@ -152,6 +152,13 @@ class ChessAdapter(
                 // Move the piece
                 targetChessBloc.updateChessPiece(prevSelectedChessBlocChessPiece)
                 prevSelectedChessBloc.updateChessPiece(null)
+                if (activity.isWhiteTurn){
+                    activity.startUpTimer()
+                    activity.pauseDownTimer()
+                } else {
+                    activity.startDownTimer()
+                    activity.pauseUpTimer()
+                }
 
                 // Find the King of the current player
                 val whitePlayerKing = findKing(chessAdapter.chessBlocs, true)
