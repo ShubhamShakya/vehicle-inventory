@@ -2,6 +2,7 @@ package com.common.chess
 
 import android.annotation.SuppressLint
 import android.graphics.Rect
+import android.media.MediaPlayer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,12 +34,26 @@ class ChessAdapter(
         holder.bind(chessBlocs[position])
     }
 
+    override fun onViewRecycled(holder: ChessBlockViewHolder) {
+        super.onViewRecycled(holder)
+        holder.releaseMediaPlayer()
+    }
+
     class ChessBlockViewHolder(
         private val binding: LayoutChessBlocBinding,
         private val activity: ChessBoarActivity,
         private val chessAdapter: ChessAdapter
     ) :
         RecyclerView.ViewHolder(binding.root) {
+
+        private var moveSoundPlayer: MediaPlayer? = null
+        private var captureSoundPlayer: MediaPlayer? = null
+
+        init {
+            // Initialize MediaPlayer with sound resources
+            moveSoundPlayer = MediaPlayer.create(activity, R.raw.move_self)
+            captureSoundPlayer = MediaPlayer.create(activity, R.raw.capture)
+        }
 
         fun bind(chessBloc: ChessBloc) {
 
@@ -122,7 +137,6 @@ class ChessAdapter(
             }
         }
 
-
         private fun showPossibleMoves(selectedBloc: ChessBloc) {
             clearPossibleMoves()
             val possibleMoves =
@@ -152,12 +166,15 @@ class ChessAdapter(
                 // Move the piece
                 targetChessBloc.updateChessPiece(prevSelectedChessBlocChessPiece)
                 prevSelectedChessBloc.updateChessPiece(null)
+
+                playMoveSound()
+
                 if (activity.isWhiteTurn){
-                    activity.startUpTimer()
-                    activity.pauseDownTimer()
+                    activity.startBlackTimer()
+                    activity.pauseWhiteTimer()
                 } else {
-                    activity.startDownTimer()
-                    activity.pauseUpTimer()
+                    activity.startWhiteTimer()
+                    activity.pauseBlackTimer()
                 }
 
                 // Find the King of the current player
@@ -294,7 +311,18 @@ class ChessAdapter(
             return null // Return null if no King was found
         }
 
+        private fun playMoveSound() {
+            moveSoundPlayer?.start()
+        }
 
+        private fun playCaptureSound() {
+            captureSoundPlayer?.start()
+        }
+
+        fun releaseMediaPlayer() {
+            moveSoundPlayer?.release()
+            captureSoundPlayer?.release()
+        }
     }
 
 }

@@ -1,13 +1,11 @@
 package com.common.chess.activity
 
 import android.app.AlertDialog
-import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import com.common.chess.ChessAdapter
 import com.common.chess.EqualHeightItemDecoration
@@ -62,13 +60,17 @@ class ChessBoarActivity : BaseCompatActivity() {
             adapter = chessAdapter
             overScrollMode = View.OVER_SCROLL_NEVER
         }
+
+        binding.ivSpeaker.setOnClickListener {
+            toggleVolume()
+        }
     }
 
     fun showError(errorMessage: String) {
         Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
     }
 
-    fun startUpTimer() {
+    fun startBlackTimer() {
         timerUp = object : CountDownTimer(timeUp, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 timeUp = millisUntilFinished
@@ -83,7 +85,7 @@ class ChessBoarActivity : BaseCompatActivity() {
         isUpTimerRunning = true
     }
 
-    fun startDownTimer() {
+    fun startWhiteTimer() {
         timerDown = object : CountDownTimer(timeDown, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 timeDown = millisUntilFinished
@@ -105,13 +107,13 @@ class ChessBoarActivity : BaseCompatActivity() {
     private fun toggleVolume() {
         isSpeakerOn = !isSpeakerOn
 
-//        binding.ivSpeaker.setImageResource(
-//            if (isSpeakerOn) {
-//                R.drawable.ic_speaker_on
-//            } else {
-//                R.drawable.ic_speaker_off
-//            }
-//        )
+        binding.ivSpeaker.setImageResource(
+            if (isSpeakerOn) {
+                R.drawable.ic_speaker_on
+            } else {
+                R.drawable.ic_speaker_off
+            }
+        )
     }
 
     private fun adjustTimer() {
@@ -149,8 +151,8 @@ class ChessBoarActivity : BaseCompatActivity() {
         timeDown = 300000 // reset to 5 minutes
         binding.tvTimeUp.text = formatTime(timeUp)
         binding.tvTimeDown.text = formatTime(timeDown)
-        pauseUpTimer()
-        pauseDownTimer()
+        pauseBlackTimer()
+        pauseWhiteTimer()
     }
 
     private fun formatTime(millis: Long): String {
@@ -159,12 +161,12 @@ class ChessBoarActivity : BaseCompatActivity() {
         return String.format("%02d:%02d", minutes, seconds)
     }
 
-    fun pauseUpTimer() {
+    fun pauseBlackTimer() {
         timerUp?.cancel()
         isUpTimerRunning = false
     }
 
-    fun pauseDownTimer() {
+    fun pauseWhiteTimer() {
         timerDown?.cancel()
         isDownTimerRunning = false
     }

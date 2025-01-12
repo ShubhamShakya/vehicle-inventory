@@ -98,34 +98,8 @@
                 android:src="@drawable/ic_options"
                 android:tint="@color/white_light3"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/ivPlayPause"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:tint="@color/white_light3" />
-
-            <ImageView
-                android:id="@+id/ivPlayPause"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:contentDescription="@string/pause"
-                android:src="@drawable/ic_options"
-                android:tint="@color/white_light3"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/ivTimer"
-                app:layout_constraintStart_toEndOf="@id/ivReset"
-                app:layout_constraintTop_toTopOf="parent"
-                app:tint="@color/white_light3" />
-
-            <ImageView
-                android:id="@+id/ivTimer"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:contentDescription="@string/stopwatch"
-                android:src="@drawable/ic_back"
-                android:tint="@color/white_light3"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/ivSpeaker"
-                app:layout_constraintStart_toEndOf="@id/ivPlayPause"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:tint="@color/white_light3" />
 
@@ -134,11 +108,37 @@
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:contentDescription="@string/speaker"
+                android:src="@drawable/ic_speaker_on"
+                android:tint="@color/white_light3"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/ivBackward"
+                app:layout_constraintStart_toEndOf="@id/ivReset"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/white_light3" />
+
+            <ImageView
+                android:id="@+id/ivBackward"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@string/stopwatch"
+                android:src="@drawable/ic_back"
+                android:tint="@color/white_light3"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/ivForward"
+                app:layout_constraintStart_toEndOf="@id/ivSpeaker"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/white_light3" />
+
+            <ImageView
+                android:id="@+id/ivForward"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@string/speaker"
                 android:src="@drawable/ic_forward"
                 android:tint="@color/white_light3"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/ivTimer"
+                app:layout_constraintStart_toEndOf="@id/ivBackward"
                 app:layout_constraintTop_toTopOf="parent"
                 app:tint="@color/white_light3" />
 
