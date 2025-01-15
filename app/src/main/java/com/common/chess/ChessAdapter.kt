@@ -7,10 +7,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.common.chess.utils.Utils.getChessBlocBackground
 import com.common.chess.activity.ChessBoarActivity
 import com.common.chess.databinding.LayoutChessBlocBinding
 import com.common.chess.utils.Utils
+import com.common.chess.utils.Utils.getChessBlocBackground
 import com.common.chess.utils.setSafeOnClickListener
 
 @SuppressLint("NotifyDataSetChanged")
@@ -34,26 +34,12 @@ class ChessAdapter(
         holder.bind(chessBlocs[position])
     }
 
-    override fun onViewRecycled(holder: ChessBlockViewHolder) {
-        super.onViewRecycled(holder)
-        holder.releaseMediaPlayer()
-    }
-
     class ChessBlockViewHolder(
         private val binding: LayoutChessBlocBinding,
         private val activity: ChessBoarActivity,
         private val chessAdapter: ChessAdapter
     ) :
         RecyclerView.ViewHolder(binding.root) {
-
-        private var moveSoundPlayer: MediaPlayer? = null
-        private var captureSoundPlayer: MediaPlayer? = null
-
-        init {
-            // Initialize MediaPlayer with sound resources
-            moveSoundPlayer = MediaPlayer.create(activity, R.raw.move_self)
-            captureSoundPlayer = MediaPlayer.create(activity, R.raw.capture)
-        }
 
         fun bind(chessBloc: ChessBloc) {
 
@@ -137,6 +123,7 @@ class ChessAdapter(
             }
         }
 
+
         private fun showPossibleMoves(selectedBloc: ChessBloc) {
             clearPossibleMoves()
             val possibleMoves =
@@ -167,14 +154,31 @@ class ChessAdapter(
                 targetChessBloc.updateChessPiece(prevSelectedChessBlocChessPiece)
                 prevSelectedChessBloc.updateChessPiece(null)
 
-                playMoveSound()
-
-                if (activity.isWhiteTurn){
+                if (activity.isWhiteTurn) {
                     activity.startBlackTimer()
                     activity.pauseWhiteTimer()
                 } else {
                     activity.startWhiteTimer()
                     activity.pauseBlackTimer()
+                }
+
+                // Check for pawn promotion
+                val isPromotion = prevSelectedChessBlocChessPiece is Pawn &&
+                        ((prevSelectedChessBlocChessPiece.isWhite && targetChessBloc.position in 0..7) ||
+                                (!prevSelectedChessBlocChessPiece.isWhite && targetChessBloc.position in 56..63))
+
+                if (isPromotion) {
+                    // Handle promotion logic (replace the pawn with a queen for simplicity)
+                    if (prevSelectedChessBlocChessPiece != null) {
+                        targetChessBloc.updateChessPiece(
+                            Queen(prevSelectedChessBlocChessPiece.isWhite, targetChessBloc.position)
+                        )
+                    }
+                    playMoveSound(MoveType.PROMOTE)
+                } else if (targetChessBlocChessPiece != null) {
+                    playMoveSound(MoveType.CAPTURE)
+                } else {
+                    playMoveSound(MoveType.REGULAR)
                 }
 
                 // Find the King of the current player
@@ -230,6 +234,20 @@ class ChessAdapter(
                 activity.showError("Invalid move: You cannot move to that position.")
             }
             clearPossibleMoves()
+        }
+
+        private fun playMoveSound(moveType: MoveType) {
+            val soundResId = when (moveType) {
+                MoveType.REGULAR -> R.raw.move_self
+                MoveType.CAPTURE -> R.raw.capture
+                MoveType.CASTLING -> R.raw.castle
+                MoveType.NOTIFY -> R.raw.notify
+                MoveType.PROMOTE -> R.raw.promote
+            }
+
+            val mediaPlayer = MediaPlayer.create(activity, soundResId)
+            mediaPlayer.setOnCompletionListener { it.release() } // Release resources after playback
+            mediaPlayer.start()
         }
 
         private fun updateCheckAndCheckmateFlags(king: King, isOpponent: Boolean) {
@@ -311,20 +329,15 @@ class ChessAdapter(
             return null // Return null if no King was found
         }
 
-        private fun playMoveSound() {
-            moveSoundPlayer?.start()
-        }
-
-        private fun playCaptureSound() {
-            captureSoundPlayer?.start()
-        }
-
-        fun releaseMediaPlayer() {
-            moveSoundPlayer?.release()
-            captureSoundPlayer?.release()
-        }
     }
+}
 
+enum class MoveType {
+    REGULAR,
+    CAPTURE,
+    CASTLING,
+    NOTIFY,
+    PROMOTE
 }
 
 class EqualHeightItemDecoration(private val rows: Int) : RecyclerView.ItemDecoration() {

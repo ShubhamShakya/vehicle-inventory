@@ -170,5 +170,4 @@ class ChessBoarActivity : BaseCompatActivity() {
         timerDown?.cancel()
         isDownTimerRunning = false
     }
-
 }
