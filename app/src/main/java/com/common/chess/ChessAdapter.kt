@@ -3,6 +3,7 @@ package com.common.chess
 import android.annotation.SuppressLint
 import android.graphics.Rect
 import android.media.MediaPlayer
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -40,6 +41,8 @@ class ChessAdapter(
         private val chessAdapter: ChessAdapter
     ) :
         RecyclerView.ViewHolder(binding.root) {
+
+        private var mediaPlayer: MediaPlayer? = null
 
         fun bind(chessBloc: ChessBloc) {
 
@@ -245,9 +248,29 @@ class ChessAdapter(
                 MoveType.PROMOTE -> R.raw.promote
             }
 
-            val mediaPlayer = MediaPlayer.create(activity, soundResId)
-            mediaPlayer.setOnCompletionListener { it.release() } // Release resources after playback
-            mediaPlayer.start()
+            // Initialize or reuse MediaPlayer
+            if (mediaPlayer == null) {
+                mediaPlayer = MediaPlayer.create(activity, soundResId)
+            } else {
+                mediaPlayer?.reset() // Reset MediaPlayer for a new sound
+                mediaPlayer?.setDataSource(activity, android.net.Uri.parse("android.resource://${activity.packageName}/$soundResId"))
+                mediaPlayer?.prepare()
+            }
+
+            // Start the MediaPlayer
+            try {
+                mediaPlayer?.setOnCompletionListener {
+                    it.reset() // Reset for reuse after the sound finishes
+                }
+                mediaPlayer?.start() // Plays the sound
+            } catch (e: Exception) {
+                e.printStackTrace() // Handle any errors
+            }
+        }
+
+        fun releaseMediaPlayer() {
+            mediaPlayer?.release()
+            mediaPlayer = null
         }
 
         private fun updateCheckAndCheckmateFlags(king: King, isOpponent: Boolean) {
