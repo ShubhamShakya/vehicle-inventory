@@ -1,10 +1,13 @@
 package com.common.chess.activity
 
 import android.app.AlertDialog
+import android.app.TimePickerDialog
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
+import android.widget.TimePicker
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import com.common.chess.ChessAdapter
@@ -14,6 +17,7 @@ import com.common.chess.databinding.ActivityMainBinding
 import com.common.chess.databinding.DialogAdjustTimerBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
+import com.common.chess.utils.DialogUtils
 import com.common.chess.utils.Utils.getInitialChessBoard
 import com.common.chess.viewmodel.ChessBoardViewModel
 import com.common.chess.viewmodel.ChessViewModelFactory
@@ -51,7 +55,8 @@ class ChessBoarActivity : BaseCompatActivity() {
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
 
-        resetTime()
+        resetTimer()
+        startWhiteTimer()
 
         chessAdapter = ChessAdapter(this, getInitialChessBoard())
         binding.rvChessBoard.apply {
@@ -64,6 +69,26 @@ class ChessBoarActivity : BaseCompatActivity() {
         binding.ivSpeaker.setOnClickListener {
             toggleVolume()
         }
+
+        binding.ivReset.setOnClickListener {
+            adjustTimer()
+        }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val dialog = DialogUtils.createConfirmationDialog(
+                    context = this@ChessBoarActivity,
+                    title = getString(R.string.exit_game),
+                    message = getString(R.string.exit_game_confirmation),
+                    positiveButtonText = getString(R.string.yes),
+                    negativeButtonText = getString(R.string.no),
+                    onPositiveButtonClick = {
+                        finish()
+                    }
+                )
+                dialog.show()
+            }
+        })
     }
 
     fun showError(errorMessage: String) {
@@ -116,6 +141,52 @@ class ChessBoarActivity : BaseCompatActivity() {
         )
     }
 
+//    private fun adjustTimer() {
+//
+//        val timePickerDialog = TimePickerDialog(
+//            this,
+//            { _, hourOfDay, minute ->
+//                // Handle the selected time
+//                val selectedTime = String.format("%02d:%02d", hourOfDay, minute)
+//                Toast.makeText(this, "Selected Time: $selectedTime", Toast.LENGTH_SHORT).show()
+//            },
+//            12, // Default hour
+//            0,  // Default minute
+//            true // Is 24-hour format
+//        )
+//        timePickerDialog.show()
+//
+//        val timePicker: TimePicker = findViewById(R.id.timePicker)
+//        timePicker.setIs24HourView(true)
+//
+//        timePicker.setOnTimeChangedListener { _, hourOfDay, minute ->
+//            val selectedTime = String.format("%02d:%02d", hourOfDay, minute)
+//            Toast.makeText(this, "Time: $selectedTime", Toast.LENGTH_SHORT).show()
+//        }
+//
+//
+//        // Handle setting the time
+////        dialogBinding.btnSaveTime.setOnClickListener {
+////            val hours = dialogBinding.etHours.text.toString().toIntOrNull() ?: 0
+////            val minutes = dialogBinding.etMinutes.text.toString().toIntOrNull() ?: 0
+////            val seconds = dialogBinding.etSeconds.text.toString().toIntOrNull() ?: 0
+//
+//            // Convert the input to milliseconds
+//            val totalMillis = (hours * 3600 + minutes * 60 + seconds) * 1000L
+//
+//            if (totalMillis > 0) {
+//                timeUp = totalMillis
+//                timeDown = totalMillis
+////                binding.tvTimeUp.text = formatTime(timeUp)
+////                binding.tvTimeDown.text = formatTime(timeDown)
+//                resetTimer()
+//                dialog.dismiss()
+//            } else {
+//                Toast.makeText(this, "Please enter valid time values", Toast.LENGTH_SHORT).show()
+//            }
+//        }
+//    }
+
     private fun adjustTimer() {
         val dialogBinding = DialogAdjustTimerBinding.inflate(layoutInflater)
 
@@ -137,8 +208,9 @@ class ChessBoarActivity : BaseCompatActivity() {
             if (totalMillis > 0) {
                 timeUp = totalMillis
                 timeDown = totalMillis
-                binding.tvTimeUp.text = formatTime(timeUp)
-                binding.tvTimeDown.text = formatTime(timeDown)
+//                binding.tvTimeUp.text = formatTime(timeUp)
+//                binding.tvTimeDown.text = formatTime(timeDown)
+                resetTimer()
                 dialog.dismiss()
             } else {
                 Toast.makeText(this, "Please enter valid time values", Toast.LENGTH_SHORT).show()
@@ -146,9 +218,9 @@ class ChessBoarActivity : BaseCompatActivity() {
         }
     }
 
-    private fun resetTime() {
-        timeUp = 300000 // reset to 5 minutes
-        timeDown = 300000 // reset to 5 minutes
+    private fun resetTimer() {
+//        timeUp = 300000 // reset to 5 minutes
+//        timeDown = 300000 // reset to 5 minutes
         binding.tvTimeUp.text = formatTime(timeUp)
         binding.tvTimeDown.text = formatTime(timeDown)
         pauseBlackTimer()

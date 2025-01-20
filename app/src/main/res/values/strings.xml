@@ -77,4 +77,6 @@
     <string name="support_email">apkmaestroharshit@gmail.com</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
+    <string name="exit_game">Exit game</string>
+    <string name="exit_game_confirmation">Are you sure you want to exit the game? All progress will be lost.</string>
 </resources>
