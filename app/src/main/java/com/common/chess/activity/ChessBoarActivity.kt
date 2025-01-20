@@ -1,11 +1,9 @@
 package com.common.chess.activity
 
 import android.app.AlertDialog
-import android.app.TimePickerDialog
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
-import android.widget.TimePicker
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
@@ -38,7 +36,7 @@ class ChessBoarActivity : BaseCompatActivity() {
     private var timerUp: CountDownTimer? = null
     private var timerDown: CountDownTimer? = null
 
-    private var isSpeakerOn = true
+    var isSpeakerOn = true
     private var isUpTimerRunning = false
     private var isDownTimerRunning = false
 

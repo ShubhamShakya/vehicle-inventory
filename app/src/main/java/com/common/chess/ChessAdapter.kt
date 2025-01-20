@@ -3,7 +3,6 @@ package com.common.chess
 import android.annotation.SuppressLint
 import android.graphics.Rect
 import android.media.MediaPlayer
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -174,7 +173,10 @@ class ChessAdapter(
                     // Handle promotion logic (replace the pawn with a queen for simplicity)
                     if (prevSelectedChessBlocChessPiece != null) {
                         targetChessBloc.updateChessPiece(
-                            Queen(prevSelectedChessBlocChessPiece.isWhite, targetChessBloc.position)
+                            Queen(
+                                prevSelectedChessBlocChessPiece.isWhite,
+                                targetChessBloc.position
+                            )
                         )
                     }
                     playMoveSound(MoveType.PROMOTE)
@@ -240,31 +242,36 @@ class ChessAdapter(
         }
 
         private fun playMoveSound(moveType: MoveType) {
-            val soundResId = when (moveType) {
-                MoveType.REGULAR -> R.raw.move_self
-                MoveType.CAPTURE -> R.raw.capture
-                MoveType.CASTLING -> R.raw.castle
-                MoveType.NOTIFY -> R.raw.notify
-                MoveType.PROMOTE -> R.raw.promote
-            }
-
-            // Initialize or reuse MediaPlayer
-            if (mediaPlayer == null) {
-                mediaPlayer = MediaPlayer.create(activity, soundResId)
-            } else {
-                mediaPlayer?.reset() // Reset MediaPlayer for a new sound
-                mediaPlayer?.setDataSource(activity, android.net.Uri.parse("android.resource://${activity.packageName}/$soundResId"))
-                mediaPlayer?.prepare()
-            }
-
-            // Start the MediaPlayer
-            try {
-                mediaPlayer?.setOnCompletionListener {
-                    it.reset() // Reset for reuse after the sound finishes
+            if (activity.isSpeakerOn) {
+                val soundResId = when (moveType) {
+                    MoveType.REGULAR -> R.raw.move_self
+                    MoveType.CAPTURE -> R.raw.capture
+                    MoveType.CASTLING -> R.raw.castle
+                    MoveType.NOTIFY -> R.raw.notify
+                    MoveType.PROMOTE -> R.raw.promote
                 }
-                mediaPlayer?.start() // Plays the sound
-            } catch (e: Exception) {
-                e.printStackTrace() // Handle any errors
+
+                // Initialize or reuse MediaPlayer
+                if (mediaPlayer == null) {
+                    mediaPlayer = MediaPlayer.create(activity, soundResId)
+                } else {
+                    mediaPlayer?.reset() // Reset MediaPlayer for a new sound
+                    mediaPlayer?.setDataSource(
+                        activity,
+                        android.net.Uri.parse("android.resource://${activity.packageName}/$soundResId")
+                    )
+                    mediaPlayer?.prepare()
+                }
+
+                // Start the MediaPlayer
+                try {
+                    mediaPlayer?.setOnCompletionListener {
+                        it.reset() // Reset for reuse after the sound finishes
+                    }
+                    mediaPlayer?.start() // Plays the sound
+                } catch (e: Exception) {
+                    e.printStackTrace() // Handle any errors
+                }
             }
         }
 
