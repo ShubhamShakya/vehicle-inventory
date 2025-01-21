@@ -82,7 +82,22 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layoutChessBoard" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
+            android:id="@+id/bottomStrip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottom_navigation"
+                android:layout_width="match_parent"
+                android:background="@color/off_white_new"
+                android:layout_height="wrap_content"
+                app:menu="@menu/bottom_app_bar_menu" />
+
+        </LinearLayout>
+
+        <!--<androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/bottomStrip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -142,7 +157,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:tint="@color/white_light3" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>-->
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

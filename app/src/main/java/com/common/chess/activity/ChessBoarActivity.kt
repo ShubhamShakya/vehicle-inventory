@@ -1,12 +1,14 @@
 package com.common.chess.activity
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.GridLayoutManager
 import com.common.chess.ChessAdapter
 import com.common.chess.EqualHeightItemDecoration
@@ -64,12 +66,26 @@ class ChessBoarActivity : BaseCompatActivity() {
             overScrollMode = View.OVER_SCROLL_NEVER
         }
 
-        binding.ivSpeaker.setOnClickListener {
-            toggleVolume()
-        }
+        binding.bottomNavigation.setOnItemSelectedListener {
+            when (it.itemId) {
+                R.id.action_options -> {
+                    adjustTimer()
+                    true
+                }
 
-        binding.ivReset.setOnClickListener {
-            adjustTimer()
+                R.id.action_settings -> {
+                    val intent = Intent(this, SettingsActivity::class.java)
+                    startActivity(intent)
+                    true
+                }
+
+                R.id.toggle_volume -> {
+                    toggleVolume()
+                    true
+                }
+
+                else -> false
+            }
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -130,12 +146,12 @@ class ChessBoarActivity : BaseCompatActivity() {
     private fun toggleVolume() {
         isSpeakerOn = !isSpeakerOn
 
-        binding.ivSpeaker.setImageResource(
-            if (isSpeakerOn) {
-                R.drawable.ic_speaker_on
-            } else {
-                R.drawable.ic_speaker_off
-            }
+        val menu = binding.bottomNavigation.menu
+        val menuItem = menu.findItem(R.id.toggle_volume)
+
+        menuItem?.icon = AppCompatResources.getDrawable(
+            this,
+            if (isSpeakerOn) R.drawable.ic_speaker_on else R.drawable.ic_speaker_off
         )
     }
 

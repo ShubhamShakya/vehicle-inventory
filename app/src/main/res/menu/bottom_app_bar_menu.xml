@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/action_profile"
-        android:icon="@drawable/man_profile_navigation"
-        android:title="Profile" />
+        android:id="@+id/action_options"
+        android:icon="@drawable/ic_more"
+        android:title="Options" />
+    <item
+        android:id="@+id/toggle_volume"
+        android:icon="@drawable/ic_speaker_on"
+        android:title="Speaker" />
     <item
         android:id="@+id/action_settings"
         android:icon="@drawable/ic_settings"
