@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
+import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
@@ -69,7 +70,7 @@ class ChessBoarActivity : BaseCompatActivity() {
         binding.bottomNavigation.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.action_options -> {
-                    adjustTimer()
+                    showOptionsMenu(findViewById(R.id.action_options))
                     true
                 }
 
@@ -105,6 +106,33 @@ class ChessBoarActivity : BaseCompatActivity() {
         })
     }
 
+    private fun showOptionsMenu(view: View) {
+        val popupMenu = PopupMenu(this, view)
+        popupMenu.menuInflater.inflate(R.menu.options_menu, popupMenu.menu)
+
+        popupMenu.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.action_adjust_timer -> {
+                    adjustTimer()
+                    true
+                }
+
+                R.id.action_resign -> {
+                    Toast.makeText(this, "Under development", Toast.LENGTH_SHORT).show()
+                    true
+                }
+
+                R.id.action_save -> {
+                    Toast.makeText(this, "Under development", Toast.LENGTH_SHORT).show()
+                    true
+                }
+
+                else -> false
+            }
+        }
+        popupMenu.show()
+    }
+
     fun showError(errorMessage: String) {
         Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
     }
@@ -118,10 +146,15 @@ class ChessBoarActivity : BaseCompatActivity() {
 
             override fun onFinish() {
                 binding.tvTimeUp.text = getString(R.string.time_s_up)
+                gameOver()
                 isUpTimerRunning = false
             }
         }.start()
         isUpTimerRunning = true
+    }
+
+    private fun gameOver() {
+        TODO("Not yet implemented")
     }
 
     fun startWhiteTimer() {
@@ -133,14 +166,11 @@ class ChessBoarActivity : BaseCompatActivity() {
 
             override fun onFinish() {
                 binding.tvTimeDown.text = getString(R.string.time_s_up)
+                gameOver()
                 isDownTimerRunning = false
             }
         }.start()
         isDownTimerRunning = true
-    }
-
-    private fun openTimerControls() {
-        TODO("Not yet implemented")
     }
 
     private fun toggleVolume() {
