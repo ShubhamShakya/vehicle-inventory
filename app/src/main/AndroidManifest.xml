@@ -32,6 +32,10 @@
             android:name=".activity.SettingsActivity"
             android:exported="false" />
         <activity
+            android:name=".activity.DialogActivity"
+            android:theme="@style/AppTheme.Dialog"
+            android:exported="false" />
+        <activity
             android:name=".activity.WebActivity"
             android:exported="false" />
     </application>

@@ -118,6 +118,7 @@ class ChessBoarActivity : BaseCompatActivity() {
                 }
 
                 R.id.action_resign -> {
+//                    gameOver()
                     Toast.makeText(this, "Under development", Toast.LENGTH_SHORT).show()
                     true
                 }
@@ -154,7 +155,8 @@ class ChessBoarActivity : BaseCompatActivity() {
     }
 
     private fun gameOver() {
-        TODO("Not yet implemented")
+        val intent = Intent(this, DialogActivity::class.java)
+        startActivity(intent)
     }
 
     fun startWhiteTimer() {
