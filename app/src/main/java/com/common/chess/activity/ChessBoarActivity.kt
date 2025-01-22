@@ -187,53 +187,7 @@ class ChessBoarActivity : BaseCompatActivity() {
         )
     }
 
-//    private fun adjustTimer() {
-//
-//        val timePickerDialog = TimePickerDialog(
-//            this,
-//            { _, hourOfDay, minute ->
-//                // Handle the selected time
-//                val selectedTime = String.format("%02d:%02d", hourOfDay, minute)
-//                Toast.makeText(this, "Selected Time: $selectedTime", Toast.LENGTH_SHORT).show()
-//            },
-//            12, // Default hour
-//            0,  // Default minute
-//            true // Is 24-hour format
-//        )
-//        timePickerDialog.show()
-//
-//        val timePicker: TimePicker = findViewById(R.id.timePicker)
-//        timePicker.setIs24HourView(true)
-//
-//        timePicker.setOnTimeChangedListener { _, hourOfDay, minute ->
-//            val selectedTime = String.format("%02d:%02d", hourOfDay, minute)
-//            Toast.makeText(this, "Time: $selectedTime", Toast.LENGTH_SHORT).show()
-//        }
-//
-//
-//        // Handle setting the time
-////        dialogBinding.btnSaveTime.setOnClickListener {
-////            val hours = dialogBinding.etHours.text.toString().toIntOrNull() ?: 0
-////            val minutes = dialogBinding.etMinutes.text.toString().toIntOrNull() ?: 0
-////            val seconds = dialogBinding.etSeconds.text.toString().toIntOrNull() ?: 0
-//
-//            // Convert the input to milliseconds
-//            val totalMillis = (hours * 3600 + minutes * 60 + seconds) * 1000L
-//
-//            if (totalMillis > 0) {
-//                timeUp = totalMillis
-//                timeDown = totalMillis
-////                binding.tvTimeUp.text = formatTime(timeUp)
-////                binding.tvTimeDown.text = formatTime(timeDown)
-//                resetTimer()
-//                dialog.dismiss()
-//            } else {
-//                Toast.makeText(this, "Please enter valid time values", Toast.LENGTH_SHORT).show()
-//            }
-//        }
-//    }
-
-    private fun adjustTimer() {
+    /*private fun adjustTimer() {
         val dialogBinding = DialogAdjustTimerBinding.inflate(layoutInflater)
 
         val builder = AlertDialog.Builder(this@ChessBoarActivity)
@@ -251,7 +205,12 @@ class ChessBoarActivity : BaseCompatActivity() {
             // Convert the input to milliseconds
             val totalMillis = (hours * 3600 + minutes * 60 + seconds) * 1000L
 
-            if (totalMillis > 0) {
+            if (dialogBinding.etMinutes.text.toString().isEmpty() && dialogBinding.etSeconds.text.toString().isEmpty()) {
+                Toast.makeText(this, "Please enter time values", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (totalMillis > 0 && hours == 0 && minutes < 60 && seconds < 60) {
                 timeUp = totalMillis
                 timeDown = totalMillis
 //                binding.tvTimeUp.text = formatTime(timeUp)
@@ -262,6 +221,26 @@ class ChessBoarActivity : BaseCompatActivity() {
                 Toast.makeText(this, "Please enter valid time values", Toast.LENGTH_SHORT).show()
             }
         }
+    }*/
+
+    private fun adjustTimer() {
+        val options = arrayOf("1 min", "5 min", "10 min", "15 min", "30 min")
+        val durations = arrayOf(60000L, 300000L, 600000L, 900000L, 1800000L)
+
+        AlertDialog.Builder(this)
+            .setTitle("Select time")
+            .setItems(options) { _, which ->
+                timeUp = durations[which]
+                timeDown = durations[which]
+
+                resetTimer()
+                startWhiteTimer()
+                Toast.makeText(this, "Timer set to ${options[which]}", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Cancel") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
     }
 
     private fun resetTimer() {

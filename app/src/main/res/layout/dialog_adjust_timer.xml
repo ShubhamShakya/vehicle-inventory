@@ -23,6 +23,7 @@
         android:layout_marginTop="16dp"
         android:gravity="center"
         android:hint="@string/hours"
+        android:visibility="gone"
         android:inputType="number"
         app:layout_constraintEnd_toStartOf="@+id/etMinutes"
         app:layout_constraintStart_toStartOf="parent"
