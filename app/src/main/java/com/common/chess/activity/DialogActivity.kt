@@ -12,7 +12,6 @@ import com.common.chess.settingsModule.SettingsAdapter
 class DialogActivity : BaseCompatActivity() {
 
     private lateinit var binding: ActivityDialogBinding
-    private lateinit var settingsAdapter: SettingsAdapter
 
     private val chessBoardViewModel: ChessBoardViewModel by viewModels {
         val application = application

@@ -118,7 +118,7 @@ class ChessBoarActivity : BaseCompatActivity() {
                 }
 
                 R.id.action_resign -> {
-//                    gameOver()
+                    gameOver()
                     Toast.makeText(this, "Under development", Toast.LENGTH_SHORT).show()
                     true
                 }
