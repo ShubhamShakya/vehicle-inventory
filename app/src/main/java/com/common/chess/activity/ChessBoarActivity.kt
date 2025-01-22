@@ -224,18 +224,28 @@ class ChessBoarActivity : BaseCompatActivity() {
     }*/
 
     private fun adjustTimer() {
-        val options = arrayOf("1 min", "5 min", "10 min", "15 min", "30 min")
-        val durations = arrayOf(60000L, 300000L, 600000L, 900000L, 1800000L)
+        val optionsWithDurations = mapOf(
+            "1 min" to 60000L,
+            "5 min" to 300000L,
+            "10 min" to 600000L,
+            "15 min" to 900000L,
+            "30 min" to 1800000L
+        )
+
+        val options = optionsWithDurations.keys.toTypedArray()
 
         AlertDialog.Builder(this)
             .setTitle("Select time")
             .setItems(options) { _, which ->
-                timeUp = durations[which]
-                timeDown = durations[which]
+                val selectedOption = options[which]
+                val selectedDuration = optionsWithDurations[selectedOption]!!
+
+                timeUp = selectedDuration
+                timeDown = selectedDuration
 
                 resetTimer()
                 startWhiteTimer()
-                Toast.makeText(this, "Timer set to ${options[which]}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Timer set to $selectedOption", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Cancel") { dialog, _ ->
                 dialog.dismiss()
