@@ -20,6 +20,8 @@ import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
 import com.common.chess.utils.DialogUtils
 import com.common.chess.utils.Utils.getInitialChessBoard
+import com.common.chess.utils.Utils.vibrateDevice
+import com.common.chess.utils.Utils.vibrateDeviceLowFrequency
 import com.common.chess.viewmodel.ChessBoardViewModel
 import com.common.chess.viewmodel.ChessViewModelFactory
 
@@ -119,7 +121,7 @@ class ChessBoarActivity : BaseCompatActivity() {
 
                 R.id.action_resign -> {
                     gameOver()
-                    Toast.makeText(this, "Under development", Toast.LENGTH_SHORT).show()
+//                    Toast.makeText(this, "Under development", Toast.LENGTH_SHORT).show()
                     true
                 }
 
@@ -135,6 +137,10 @@ class ChessBoarActivity : BaseCompatActivity() {
     }
 
     fun showError(errorMessage: String) {
+        if (errorMessage.startsWith("Invalid move:")) {
+            vibrateDevice(this, 100)
+//            vibrateDeviceLowFrequency(this, 100, 5)
+        }
         Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
     }
 

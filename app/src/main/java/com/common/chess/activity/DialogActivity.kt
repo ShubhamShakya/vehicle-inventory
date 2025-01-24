@@ -1,7 +1,10 @@
 package com.common.chess.activity
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.viewModels
+import com.common.chess.ChessBoard
 import com.common.chess.databinding.ActivityDialogBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
@@ -26,6 +29,20 @@ class DialogActivity : BaseCompatActivity() {
         setContentView(binding.root)
 
 
+        binding.ivCross.setOnClickListener {
+            finish()
+        }
 
+
+        binding.tvNewGame.setOnClickListener {
+            chessBoardViewModel.addChessBoard(ChessBoard())
+            val intent = Intent(this, ChessBoarActivity::class.java)
+            startActivity(intent)
+            Log.d("DialogActivity", "New Game button clicked")
+        }
+
+        binding.tvPlayer1.text = "White"
+        binding.tvPlayer2.text = "Black"
+        binding.tvWinner.text = "White Wins!"
     }
 }

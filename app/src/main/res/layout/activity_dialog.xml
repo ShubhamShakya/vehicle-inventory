@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/transparent"
-    android:paddingTop="100dp"
-    android:paddingBottom="100dp"
     android:paddingStart="50dp"
+    android:paddingTop="100dp"
     android:paddingEnd="50dp"
+    android:paddingBottom="100dp"
     tools:context=".activity.DialogActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -21,16 +21,84 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
+        <ImageView
+            android:id="@+id/ivCross"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="This is a popup!"
-            android:textSize="18sp"
-            android:textColor="@color/black"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:src="@drawable/ic_cross"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/black" />
+
+        <TextView
+            android:id="@+id/tvWinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@color/white_light"
+            android:text="Player 1 Won!"
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="30dp"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/ivCross" />
+
+        <TextView
+            android:id="@+id/tvPlayer1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="P1"
+            android:textSize="30dp"
+            app:layout_constraintEnd_toStartOf="@id/tvVs"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvWinner" />
+
+        <TextView
+            android:id="@+id/tvVs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="VS"
+            android:textSize="30dp"
+            app:layout_constraintBottom_toBottomOf="@id/tvPlayer1"
+            app:layout_constraintEnd_toStartOf="@id/tvPlayer2"
+            app:layout_constraintStart_toEndOf="@id/tvPlayer1"
+            app:layout_constraintTop_toBottomOf="@+id/tvWinner" />
+
+        <TextView
+            android:id="@+id/tvPlayer2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="P2"
+            android:textSize="30dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvVs"
+            app:layout_constraintTop_toBottomOf="@+id/tvWinner" />
+
+        <TextView
+            android:id="@+id/tvNewGame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/rounded_corner"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:text="New Game"
+            android:textAlignment="center"
+            android:textColor="@color/white_light"
+            android:textSize="25dp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvVs"
+            app:layout_constraintTop_toBottomOf="@+id/tvPlayer2" />
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

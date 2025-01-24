@@ -1,12 +1,16 @@
 package com.common.chess.utils
 
+import android.content.Context
+import android.os.VibrationEffect
 import android.view.View
 import com.common.chess.Bishop
 import com.common.chess.ChessBloc
 import com.common.chess.ChessPiece
+import android.os.Build
 import com.common.chess.King
 import com.common.chess.Knight
 import com.common.chess.Pawn
+import android.os.Vibrator
 import com.common.chess.Queen
 import com.common.chess.R
 import com.common.chess.Rook
@@ -126,6 +130,39 @@ object Utils {
         }
 
     }
+
+    // Helper method to vibrate the device
+    fun vibrateDevice(context: Context, duration: Long) {
+        val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            // For Android Oreo and above
+            val vibrationEffect =
+                VibrationEffect.createOneShot(duration, VibrationEffect.DEFAULT_AMPLITUDE)
+            vibrator.vibrate(vibrationEffect)
+        } else {
+            // For Android Nougat and below
+            vibrator.vibrate(duration)
+        }
+    }
+
+    fun vibrateDeviceLowFrequency(context: Context, duration: Long, amplitude: Int) {
+        val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            // Define a vibration pattern with lower amplitude
+            val vibrationEffect = VibrationEffect.createWaveform(
+                longArrayOf(0, duration, duration), // Pattern: delay, vibrate, delay
+                intArrayOf(0, amplitude, 0),       // Amplitude: 0 (off), amplitude, 0 (off)
+                -1 // Repeat -1 means no repetition
+            )
+            vibrator.vibrate(vibrationEffect)
+        } else {
+            // For Android Nougat and below, low-frequency vibration is not supported
+            vibrator.vibrate(duration)
+        }
+    }
+
 }
 
 
