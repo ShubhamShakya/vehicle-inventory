@@ -3,6 +3,7 @@ package com.common.chess.activity
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import com.common.chess.ChessBoard
 import com.common.chess.databinding.ActivityDialogBinding
@@ -10,7 +11,6 @@ import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
 import com.common.chess.viewmodel.ChessBoardViewModel
 import com.common.chess.viewmodel.ChessViewModelFactory
-import com.common.chess.settingsModule.SettingsAdapter
 
 class DialogActivity : BaseCompatActivity() {
 
@@ -33,6 +33,20 @@ class DialogActivity : BaseCompatActivity() {
             finish()
         }
 
+        binding.tvMainMenu.setOnClickListener {
+            val intent = Intent(this@DialogActivity, GameOnboardingActivity::class.java)
+            startActivity(intent)
+            finish()
+            Log.d("DialogActivity", "Main Menu button clicked")
+        }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val intent = Intent(this@DialogActivity, GameOnboardingActivity::class.java)
+                startActivity(intent)
+                finish()
+            }
+        })
 
         binding.tvNewGame.setOnClickListener {
             chessBoardViewModel.addChessBoard(ChessBoard())

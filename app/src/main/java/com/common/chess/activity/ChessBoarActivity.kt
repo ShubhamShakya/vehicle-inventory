@@ -15,7 +15,6 @@ import com.common.chess.ChessAdapter
 import com.common.chess.EqualHeightItemDecoration
 import com.common.chess.R
 import com.common.chess.databinding.ActivityMainBinding
-import com.common.chess.databinding.DialogAdjustTimerBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
 import com.common.chess.utils.DialogUtils
