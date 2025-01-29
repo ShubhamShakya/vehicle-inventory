@@ -28,6 +28,16 @@ class DialogActivity : BaseCompatActivity() {
         binding = ActivityDialogBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Retrieve player names from Intent
+        val playerWhite = intent.getStringExtra("PLAYER_WHITE") ?: "White"
+        val playerBlack = intent.getStringExtra("PLAYER_BLACK") ?: "Black"
+        val winner = intent.getStringExtra("WINNER") ?: playerWhite
+
+        // Update UI with player names
+        binding.tvPlayer1.text = playerWhite
+        binding.tvPlayer2.text = playerBlack
+
+        binding.tvWinner.text = "$winner Wins!"
 
         binding.ivCross.setOnClickListener {
             finish()
@@ -54,9 +64,5 @@ class DialogActivity : BaseCompatActivity() {
             startActivity(intent)
             Log.d("DialogActivity", "New Game button clicked")
         }
-
-        binding.tvPlayer1.text = "White"
-        binding.tvPlayer2.text = "Black"
-        binding.tvWinner.text = "White Wins!"
     }
 }

@@ -82,4 +82,7 @@
     <string name="exit_game_confirmation">Are you sure you want to exit the game? All progress will be lost.</string>
     <string name="resign">Resign</string>
     <string name="adjust_timer">Adjust Timer</string>
+    <string name="enter_player_name">Enter player name</string>
+    <string name="player_name">Player name</string>
+    <string name="ok">OK</string>
 </resources>

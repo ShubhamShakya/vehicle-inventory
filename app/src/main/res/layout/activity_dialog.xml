@@ -5,9 +5,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/transparent"
-    android:paddingStart="24dp"
+    android:paddingStart="32dp"
     android:paddingTop="100dp"
-    android:paddingEnd="24dp"
+    android:paddingEnd="32dp"
     android:paddingBottom="100dp"
     tools:context=".activity.DialogActivity">
 
@@ -27,6 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="10dp"
+            android:contentDescription="TODO"
             android:src="@drawable/ic_cross"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -51,7 +52,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="P1"
+            android:text="White"
             android:textSize="30dp"
             app:layout_constraintEnd_toStartOf="@id/tvVs"
             app:layout_constraintStart_toStartOf="parent"
@@ -74,11 +75,22 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="P2"
+            android:text="Black"
             android:textSize="30dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/tvVs"
             app:layout_constraintTop_toBottomOf="@+id/tvWinner" />
+
+        <ImageView
+            android:id="@+id/ivTrophy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:contentDescription="WINNER"
+            android:src="@drawable/ic_trophy"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvVs" />
 
         <TextView
             android:id="@+id/tvNewGame"
@@ -97,7 +109,7 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvPlayer2" />
+            app:layout_constraintTop_toBottomOf="@+id/ivTrophy" />
 
         <TextView
             android:id="@+id/tvMainMenu"

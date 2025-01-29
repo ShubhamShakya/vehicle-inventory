@@ -4,8 +4,12 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.view.Gravity
 import android.view.View
+import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.PopupMenu
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
@@ -20,7 +24,6 @@ import com.common.chess.roomdb.ChessRepository
 import com.common.chess.utils.DialogUtils
 import com.common.chess.utils.Utils.getInitialChessBoard
 import com.common.chess.utils.Utils.vibrateDevice
-import com.common.chess.utils.Utils.vibrateDeviceLowFrequency
 import com.common.chess.viewmodel.ChessBoardViewModel
 import com.common.chess.viewmodel.ChessViewModelFactory
 
@@ -33,6 +36,7 @@ class ChessBoarActivity : BaseCompatActivity() {
     var isWhiteCheckMate = false
     var isBlackCheck = false
     var isBlackCheckMate = false
+    var whiteWon = false
 
     private var timeUp: Long = 300000 // 5 minutes in milliseconds
     private var timeDown: Long = 300000 // 5 minutes in milliseconds
@@ -90,6 +94,14 @@ class ChessBoarActivity : BaseCompatActivity() {
             }
         }
 
+        binding.tvPlayerWhite.setOnClickListener {
+            showInputDialog(binding.tvPlayerWhite)
+        }
+
+        binding.tvPlayerBlack.setOnClickListener {
+            showInputDialog(binding.tvPlayerBlack)
+        }
+
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val dialog = DialogUtils.createConfirmationDialog(
@@ -105,6 +117,33 @@ class ChessBoarActivity : BaseCompatActivity() {
                 dialog.show()
             }
         })
+    }
+
+    private fun showInputDialog(textView: TextView) {
+        val editText = EditText(this).apply {
+            hint = context.getString(R.string.enter_player_name)
+            setPadding(40, 20, 40, 20) // Add padding for better look
+            setBackgroundResource(android.R.drawable.edit_text) // Use default edit text style
+            gravity = Gravity.CENTER // Center the text
+        }
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(40, 20, 40, 20)
+            addView(editText)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.player_name))
+            .setView(layout) // Add the layout with custom EditText
+            .setPositiveButton(getString(R.string.ok)) { _, _ ->
+                val inputText = editText.text.toString()
+                if (inputText.isNotEmpty()) {
+                    textView.text = inputText
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 
     private fun showOptionsMenu(view: View) {
@@ -153,15 +192,11 @@ class ChessBoarActivity : BaseCompatActivity() {
             override fun onFinish() {
                 binding.tvTimeUp.text = getString(R.string.time_s_up)
                 gameOver()
+                whiteWon = true
                 isUpTimerRunning = false
             }
         }.start()
         isUpTimerRunning = true
-    }
-
-    private fun gameOver() {
-        val intent = Intent(this, DialogActivity::class.java)
-        startActivity(intent)
     }
 
     fun startWhiteTimer() {
@@ -174,10 +209,24 @@ class ChessBoarActivity : BaseCompatActivity() {
             override fun onFinish() {
                 binding.tvTimeDown.text = getString(R.string.time_s_up)
                 gameOver()
+                whiteWon = false
                 isDownTimerRunning = false
             }
         }.start()
         isDownTimerRunning = true
+    }
+
+    private fun gameOver() {
+        val intent = Intent(this, DialogActivity::class.java).apply {
+            putExtra("PLAYER_WHITE", binding.tvPlayerWhite.text.toString())
+            putExtra("PLAYER_BLACK", binding.tvPlayerBlack.text.toString())
+            if (whiteWon) {
+                putExtra("WINNER", binding.tvPlayerWhite.text.toString())
+            } else {
+                putExtra("WINNER", binding.tvPlayerBlack.text.toString())
+            }
+        }
+        startActivity(intent)
     }
 
     private fun toggleVolume() {
