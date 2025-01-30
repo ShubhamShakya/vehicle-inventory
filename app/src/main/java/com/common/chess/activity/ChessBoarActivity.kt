@@ -1,6 +1,7 @@
 package com.common.chess.activity
 
 import android.app.AlertDialog
+import android.app.Application
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
@@ -13,10 +14,12 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.GridLayoutManager
 import com.common.chess.ChessAdapter
 import com.common.chess.EqualHeightItemDecoration
+import com.common.chess.MoveType
 import com.common.chess.R
 import com.common.chess.databinding.ActivityMainBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
+import com.common.chess.utils.Controller
 import com.common.chess.utils.DialogUtils
 import com.common.chess.utils.Utils.getInitialChessBoard
 import com.common.chess.utils.Utils.vibrateDevice
@@ -28,6 +31,8 @@ class ChessBoarActivity : BaseCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var chessAdapter: ChessAdapter
+//    private lateinit var controller: Controller
+
     var isWhiteTurn = true
     var isWhiteCheck = false
     var isWhiteCheckMate = false
