@@ -34,7 +34,7 @@ class ChessBoarActivity : BaseCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var chessAdapter: ChessAdapter
-//    private lateinit var controller: Controller
+    private lateinit var controller: Controller
 
     var isWhiteTurn = true
     var isWhiteCheck = false
@@ -68,6 +68,8 @@ class ChessBoarActivity : BaseCompatActivity() {
 
         resetTimer()
         startWhiteTimer()
+
+        controller = Controller()
 
         chessAdapter = ChessAdapter(this, getInitialChessBoard())
         binding.rvChessBoard.apply {
@@ -222,6 +224,7 @@ class ChessBoarActivity : BaseCompatActivity() {
     }
 
     private fun gameOver() {
+        controller.playMoveSound(MoveType.GAME_OVER, isSpeakerOn)
         val intent = Intent(this, DialogActivity::class.java).apply {
             putExtra("PLAYER_WHITE", binding.tvPlayerWhite.text.toString())
             putExtra("PLAYER_BLACK", binding.tvPlayerBlack.text.toString())

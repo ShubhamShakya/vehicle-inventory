@@ -8,6 +8,7 @@ import com.common.chess.R
 open class Controller : Application() {
 
     private var mediaPlayer: MediaPlayer? = null
+    private var isAlreadyPlay = false
 
     fun playMoveSound(moveType: MoveType, isSpeakerOn: Boolean) {
         if (!isSpeakerOn) return
@@ -18,31 +19,79 @@ open class Controller : Application() {
             MoveType.CASTLING -> R.raw.castle
             MoveType.NOTIFY -> R.raw.notify
             MoveType.PROMOTE -> R.raw.promote
+            MoveType.GAME_OVER -> R.raw.game_end
+            MoveType.GAME_START -> R.raw.game_start
+            MoveType.ILLEGAL -> R.raw.illegal
+            MoveType.TEN_SECONDS -> R.raw.ten_seconds
+            MoveType.PRE_MOVE -> R.raw.premove
         }
 
         try {
-            if (mediaPlayer == null) {
-                mediaPlayer = MediaPlayer.create(baseContext, soundResId)
-            } else {
-                mediaPlayer?.reset()
-                mediaPlayer?.setDataSource(
-                    baseContext,
-                    android.net.Uri.parse("android.resource://${baseContext.packageName}/$soundResId")
-                )
-                mediaPlayer?.prepare()
-            }
+            stopNotificationSound() // Stop any existing sound before playing a new one
 
-            mediaPlayer?.setOnCompletionListener {
-                it.reset() // Reset after completion for reuse
+            mediaPlayer = MediaPlayer.create(this, soundResId).apply {
+                setOnCompletionListener {
+                    stopNotificationSound()
+                }
+                start()
             }
-            mediaPlayer?.start()
+            isAlreadyPlay = true
+
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    fun releaseMediaPlayer() {
-        mediaPlayer?.release()
-        mediaPlayer = null
+    private fun stopNotificationSound() {
+        mediaPlayer?.let {
+            if (it.isPlaying) {
+                it.stop()
+            }
+            it.release()
+            mediaPlayer = null
+        }
+        isAlreadyPlay = false
     }
+
+    /*    fun playMoveSound(moveType: MoveType, isSpeakerOn: Boolean) {
+            if (!isSpeakerOn) return
+
+                    val soundResId = when (moveType) {
+            MoveType.REGULAR -> R.raw.move_self
+            MoveType.CAPTURE -> R.raw.capture
+            MoveType.CASTLING -> R.raw.castle
+            MoveType.NOTIFY -> R.raw.notify
+            MoveType.PROMOTE -> R.raw.promote
+            MoveType.GAME_OVER -> R.raw.game_end
+            MoveType.GAME_START -> R.raw.game_start
+            MoveType.ILLEGAL -> R.raw.illegal
+            MoveType.TEN_SECONDS -> R.raw.ten_seconds
+            MoveType.PRE_MOVE -> R.raw.premove
+        }
+
+            try {
+                if (mediaPlayer == null) {
+                    mediaPlayer = MediaPlayer.create(baseContext, soundResId)
+                } else {
+                    mediaPlayer?.reset()
+                    mediaPlayer?.setDataSource(
+                        baseContext,
+                        android.net.Uri.parse("android.resource://${baseContext.packageName}/$soundResId")
+                    )
+                    mediaPlayer?.prepare()
+                }
+
+                mediaPlayer?.setOnCompletionListener {
+                    it.reset() // Reset after completion for reuse
+                }
+                mediaPlayer?.start()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+
+        fun releaseMediaPlayer() {
+            mediaPlayer?.release()
+            mediaPlayer = null
+        }*/
 }
