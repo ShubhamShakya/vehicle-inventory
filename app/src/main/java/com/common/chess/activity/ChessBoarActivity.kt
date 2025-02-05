@@ -224,7 +224,7 @@ class ChessBoarActivity : BaseCompatActivity() {
     }
 
     private fun gameOver() {
-        controller.playMoveSound(MoveType.GAME_OVER, isSpeakerOn)
+        controller.playMoveSound(this, MoveType.GAME_OVER, isSpeakerOn)
         val intent = Intent(this, DialogActivity::class.java).apply {
             putExtra("PLAYER_WHITE", binding.tvPlayerWhite.text.toString())
             putExtra("PLAYER_BLACK", binding.tvPlayerBlack.text.toString())

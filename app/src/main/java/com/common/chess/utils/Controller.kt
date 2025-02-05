@@ -1,5 +1,6 @@
 package com.common.chess.utils
 
+import android.app.Activity
 import android.app.Application
 import android.media.MediaPlayer
 import com.common.chess.MoveType
@@ -10,7 +11,7 @@ open class Controller : Application() {
     private var mediaPlayer: MediaPlayer? = null
     private var isAlreadyPlay = false
 
-    fun playMoveSound(moveType: MoveType, isSpeakerOn: Boolean) {
+    fun playMoveSound(activity: Activity, moveType: MoveType, isSpeakerOn: Boolean) {
         if (!isSpeakerOn) return
 
         val soundResId = when (moveType) {
@@ -29,12 +30,11 @@ open class Controller : Application() {
         try {
             stopNotificationSound() // Stop any existing sound before playing a new one
 
-            mediaPlayer = MediaPlayer.create(this, soundResId).apply {
-                setOnCompletionListener {
-                    stopNotificationSound()
-                }
-                start()
+            mediaPlayer = MediaPlayer.create(activity, soundResId)
+            mediaPlayer?.setOnCompletionListener {
+                stopNotificationSound()
             }
+            mediaPlayer?.start()
             isAlreadyPlay = true
 
         } catch (e: Exception) {
@@ -48,9 +48,13 @@ open class Controller : Application() {
                 it.stop()
             }
             it.release()
-            mediaPlayer = null
         }
+        mediaPlayer = null
         isAlreadyPlay = false
+    }
+
+    override fun onCreate() {
+        super.onCreate()
     }
 
     /*    fun playMoveSound(moveType: MoveType, isSpeakerOn: Boolean) {

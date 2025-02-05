@@ -179,11 +179,11 @@ class ChessAdapter(
                             )
                         )
                     }
-                    controller.playMoveSound(MoveType.PROMOTE, activity.isSpeakerOn)
+                    controller.playMoveSound(activity, MoveType.PROMOTE, activity.isSpeakerOn)
                 } else if (targetChessBlocChessPiece != null) {
-                    controller.playMoveSound(MoveType.CAPTURE, activity.isSpeakerOn)
+                    controller.playMoveSound(activity, MoveType.CAPTURE, activity.isSpeakerOn)
                 } else {
-                    controller.playMoveSound(MoveType.REGULAR, activity.isSpeakerOn)
+                    controller.playMoveSound(activity, MoveType.REGULAR, activity.isSpeakerOn)
                 }
 
                 // Find the King of the current player
