@@ -3,8 +3,10 @@ package com.common.chess.utils
 import android.app.Activity
 import android.app.Application
 import android.media.MediaPlayer
+import com.common.chess.ChessBoard
 import com.common.chess.MoveType
 import com.common.chess.R
+import com.google.gson.Gson
 
 open class Controller : Application() {
 
@@ -52,6 +54,15 @@ open class Controller : Application() {
         mediaPlayer = null
         isAlreadyPlay = false
     }
+
+    fun ChessBoard.toJson(): String {
+        return Gson().toJson(this)
+    }
+
+    fun fromJson(json: String): ChessBoard {
+        return Gson().fromJson(json, ChessBoard::class.java)
+    }
+
 
     /*    fun playMoveSound(moveType: MoveType, isSpeakerOn: Boolean) {
             if (!isSpeakerOn) return

@@ -32,8 +32,8 @@ data class ChessBloc(
 data class ChessBoard(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val status: ChessBoardStatus = ChessBoardStatus.NEW,
-    val timestamp: Long = Calendar.getInstance().timeInMillis/*,
-    val boardState: String*/
+    val timestamp: Long = Calendar.getInstance().timeInMillis,
+    val boardStateJson: String
 ) {
 
 }

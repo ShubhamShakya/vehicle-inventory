@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import com.common.chess.ChessAdapter
 import com.common.chess.EqualHeightItemDecoration
@@ -28,6 +29,7 @@ import com.common.chess.utils.Utils.getInitialChessBoard
 import com.common.chess.utils.Utils.vibrateDevice
 import com.common.chess.viewmodel.ChessBoardViewModel
 import com.common.chess.viewmodel.ChessViewModelFactory
+import kotlinx.coroutines.launch
 
 class ChessBoarActivity : BaseCompatActivity() {
 
@@ -174,6 +176,7 @@ class ChessBoarActivity : BaseCompatActivity() {
                 }
 
                 R.id.action_save -> {
+                    saveGame()
                     Toast.makeText(this, "Under development", Toast.LENGTH_SHORT).show()
                     true
                 }
@@ -183,6 +186,14 @@ class ChessBoarActivity : BaseCompatActivity() {
         }
         popupMenu.show()
     }
+
+    private fun saveGame() {
+//        lifecycleScope.launch {
+//            chessBoardViewModel.saveGame(chessAdapter.getChessBoardState())
+//            Toast.makeText(this@ChessBoarActivity, "Game saved!", Toast.LENGTH_SHORT).show()
+//        }
+    }
+
 
     fun showError(errorMessage: String) {
         if (errorMessage.startsWith("Invalid move:")) {

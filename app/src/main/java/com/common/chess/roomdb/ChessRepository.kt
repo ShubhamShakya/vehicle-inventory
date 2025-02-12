@@ -2,6 +2,10 @@ package com.common.chess.roomdb
 
 import androidx.lifecycle.LiveData
 import com.common.chess.ChessBoard
+import com.common.chess.ChessPiece
+import com.google.gson.Gson
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class ChessRepository(private val chessDao: ChessDao) {
 
@@ -29,10 +33,25 @@ class ChessRepository(private val chessDao: ChessDao) {
         return chessDao.getBoardsByStatusLiveData(status)
     }
 
-    suspend fun insert(chessBoard: ChessBoard) {
-        chessDao.insert(chessBoard)
+//    suspend fun insert(chessBoard: ChessBoard) {
+//        chessDao.insert(chessBoard)
+//    }
 
+    suspend fun insert(boardState: List<List<ChessPiece>>) {
+        val json = Gson().toJson(boardState) // Convert chess board to JSON
+        val chessGame = ChessBoard(status = ChessBoardStatus.NEW, boardStateJson = json)
+        withContext(Dispatchers.IO) {
+            chessDao.insert(chessGame)
+        }
     }
+
+//    suspend fun getSavedGame(): List<List<ChessPiece>>? {
+//        return withContext(Dispatchers.IO) {
+//            chessDao.getLatestGame()?.let {
+//                Gson().fromJson(it.gameStateJson, Array<Array<ChessPiece>>::class.java).map { it.toList() }
+//            }
+//        }
+//    }
 
     suspend fun deleteAllChessBoards() {
         chessDao.deleteAllChessBoards()
