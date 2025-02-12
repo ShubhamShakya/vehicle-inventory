@@ -179,11 +179,11 @@ class ChessAdapter(
                             )
                         )
                     }
-                    controller.playMoveSound(activity, MoveType.PROMOTE, activity.isSpeakerOn)
+                    controller.playSound(activity, MoveType.PROMOTE, activity.isSpeakerOn)
                 } else if (targetChessBlocChessPiece != null) {
-                    controller.playMoveSound(activity, MoveType.CAPTURE, activity.isSpeakerOn)
+                    controller.playSound(activity, MoveType.CAPTURE, activity.isSpeakerOn)
                 } else {
-                    controller.playMoveSound(activity, MoveType.REGULAR, activity.isSpeakerOn)
+                    controller.playSound(activity, MoveType.REGULAR, activity.isSpeakerOn)
                 }
 
                 // Find the King of the current player
@@ -240,50 +240,6 @@ class ChessAdapter(
             }
             clearPossibleMoves()
         }
-
-/*        private fun playMoveSound(moveType: MoveType) {
-            if (activity.isSpeakerOn) {
-                       val soundResId = when (moveType) {
-            MoveType.REGULAR -> R.raw.move_self
-            MoveType.CAPTURE -> R.raw.capture
-            MoveType.CASTLING -> R.raw.castle
-            MoveType.NOTIFY -> R.raw.notify
-            MoveType.PROMOTE -> R.raw.promote
-            MoveType.GAME_OVER -> R.raw.game_end
-            MoveType.GAME_START -> R.raw.game_start
-            MoveType.ILLEGAL -> R.raw.illegal
-            MoveType.TEN_SECONDS -> R.raw.ten_seconds
-            MoveType.PRE_MOVE -> R.raw.premove
-        }
-
-                // Initialize or reuse MediaPlayer
-                if (mediaPlayer == null) {
-                    mediaPlayer = MediaPlayer.create(activity, soundResId)
-                } else {
-                    mediaPlayer?.reset() // Reset MediaPlayer for a new sound
-                    mediaPlayer?.setDataSource(
-                        activity,
-                        android.net.Uri.parse("android.resource://${activity.packageName}/$soundResId")
-                    )
-                    mediaPlayer?.prepare()
-                }
-
-                // Start the MediaPlayer
-                try {
-                    mediaPlayer?.setOnCompletionListener {
-                        it.reset() // Reset for reuse after the sound finishes
-                    }
-                    mediaPlayer?.start() // Plays the sound
-                } catch (e: Exception) {
-                    e.printStackTrace() // Handle any errors
-                }
-            }
-        }
-
-        fun releaseMediaPlayer() {
-            mediaPlayer?.release()
-            mediaPlayer = null
-        }*/
 
         private fun updateCheckAndCheckmateFlags(king: King, isOpponent: Boolean) {
             if (!isOpponent) {

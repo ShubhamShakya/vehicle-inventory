@@ -11,7 +11,7 @@ open class Controller : Application() {
     private var mediaPlayer: MediaPlayer? = null
     private var isAlreadyPlay = false
 
-    fun playMoveSound(activity: Activity, moveType: MoveType, isSpeakerOn: Boolean) {
+    fun playSound(activity: Activity, moveType: MoveType, isSpeakerOn: Boolean) {
         if (!isSpeakerOn) return
 
         val soundResId = when (moveType) {
@@ -51,10 +51,6 @@ open class Controller : Application() {
         }
         mediaPlayer = null
         isAlreadyPlay = false
-    }
-
-    override fun onCreate() {
-        super.onCreate()
     }
 
     /*    fun playMoveSound(moveType: MoveType, isSpeakerOn: Boolean) {

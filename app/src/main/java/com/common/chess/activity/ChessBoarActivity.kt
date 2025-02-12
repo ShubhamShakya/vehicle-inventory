@@ -1,7 +1,6 @@
 package com.common.chess.activity
 
 import android.app.AlertDialog
-import android.app.Application
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
@@ -65,11 +64,9 @@ class ChessBoarActivity : BaseCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
-
-        resetTimer()
-        startWhiteTimer()
-
         controller = Controller()
+
+        newGameStart()
 
         chessAdapter = ChessAdapter(this, getInitialChessBoard())
         binding.rvChessBoard.apply {
@@ -124,6 +121,12 @@ class ChessBoarActivity : BaseCompatActivity() {
                 dialog.show()
             }
         })
+    }
+
+    private fun newGameStart() {
+        resetTimer()
+        startWhiteTimer()
+        controller.playSound(this, MoveType.GAME_START, isSpeakerOn)
     }
 
     private fun showInputDialog(textView: TextView) {
@@ -224,7 +227,7 @@ class ChessBoarActivity : BaseCompatActivity() {
     }
 
     private fun gameOver() {
-        controller.playMoveSound(this, MoveType.GAME_OVER, isSpeakerOn)
+        controller.playSound(this, MoveType.GAME_OVER, isSpeakerOn)
         val intent = Intent(this, DialogActivity::class.java).apply {
             putExtra("PLAYER_WHITE", binding.tvPlayerWhite.text.toString())
             putExtra("PLAYER_BLACK", binding.tvPlayerBlack.text.toString())

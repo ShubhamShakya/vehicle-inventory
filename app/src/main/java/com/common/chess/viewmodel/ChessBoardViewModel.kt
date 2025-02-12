@@ -19,7 +19,7 @@ class ChessBoardViewModel(application: Application, private val repository: Ches
         return repository.getBoardCount()
     }
 
-    fun getChessBoardById(boardId: Int): ChessBoard {
+    fun loadChessBoard(boardId: Int): ChessBoard {
         return repository.getChessBoardById(boardId)
     }
 
