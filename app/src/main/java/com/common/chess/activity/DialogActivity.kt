@@ -9,12 +9,15 @@ import com.common.chess.ChessBoard
 import com.common.chess.databinding.ActivityDialogBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
+import com.common.chess.utils.Controller
+import com.common.chess.utils.Utils
 import com.common.chess.viewmodel.ChessBoardViewModel
 import com.common.chess.viewmodel.ChessViewModelFactory
 
 class DialogActivity : BaseCompatActivity() {
 
     private lateinit var binding: ActivityDialogBinding
+    private lateinit var controller: Controller
 
     private val chessBoardViewModel: ChessBoardViewModel by viewModels {
         val application = application
@@ -27,6 +30,8 @@ class DialogActivity : BaseCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityDialogBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        controller = Controller()
 
         // Retrieve player names from Intent
         val playerWhite = intent.getStringExtra("PLAYER_WHITE") ?: "White"
@@ -59,7 +64,10 @@ class DialogActivity : BaseCompatActivity() {
         })
 
         binding.tvNewGame.setOnClickListener {
-            chessBoardViewModel.addChessBoard(ChessBoard())
+            val chessBoard = ChessBoard.fromChessBlocs(Utils.getInitialChessBoard())
+
+            // Save to database
+            chessBoardViewModel.addChessBoard(chessBoard)
             val intent = Intent(this, ChessBoarActivity::class.java)
             startActivity(intent)
             Log.d("DialogActivity", "New Game button clicked")

@@ -3,6 +3,7 @@ package com.common.chess
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.common.chess.roomdb.ChessBoardStatus
+import com.google.gson.Gson
 import java.util.Calendar
 
 data class ChessBloc(
@@ -35,5 +36,12 @@ data class ChessBoard(
     val timestamp: Long = Calendar.getInstance().timeInMillis,
     val boardStateJson: String
 ) {
-
+    companion object {
+        fun fromChessBlocs(chessBlocs: List<ChessBloc>): ChessBoard {
+            val gson = Gson()
+            return ChessBoard(
+                boardStateJson = gson.toJson(chessBlocs)
+            )
+        }
+    }
 }

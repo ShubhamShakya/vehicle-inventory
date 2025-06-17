@@ -1,5 +1,6 @@
 package com.common.chess.roomdb
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import com.common.chess.ChessBoard
 import com.common.chess.ChessPiece
@@ -37,12 +38,13 @@ class ChessRepository(private val chessDao: ChessDao) {
 //        chessDao.insert(chessBoard)
 //    }
 
-    suspend fun insert(boardState: List<List<ChessPiece>>) {
-        val json = Gson().toJson(boardState) // Convert chess board to JSON
+    suspend fun insert(chessBoard: ChessBoard) {
+        val json = Gson().toJson(chessBoard) // Convert chess board to JSON
         val chessGame = ChessBoard(status = ChessBoardStatus.NEW, boardStateJson = json)
         withContext(Dispatchers.IO) {
             chessDao.insert(chessGame)
         }
+        Log.d("ChessRepository", "ChessBoard added: $chessBoard")
     }
 
 //    suspend fun getSavedGame(): List<List<ChessPiece>>? {

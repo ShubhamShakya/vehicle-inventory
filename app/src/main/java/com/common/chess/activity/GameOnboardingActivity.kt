@@ -8,11 +8,14 @@ import com.common.chess.ChessBoard
 import com.common.chess.databinding.ActivityGameOnboardingBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
+import com.common.chess.utils.Controller
+import com.common.chess.utils.Utils
 import com.common.chess.viewmodel.ChessBoardViewModel
 import com.common.chess.viewmodel.ChessViewModelFactory
 
 class GameOnboardingActivity : BaseCompatActivity() {
     private lateinit var binding: ActivityGameOnboardingBinding
+    private lateinit var controller: Controller
 
     private val chessBoardViewModel: ChessBoardViewModel by viewModels {
         val application = application
@@ -26,8 +29,13 @@ class GameOnboardingActivity : BaseCompatActivity() {
         binding = ActivityGameOnboardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        controller = Controller()
+
         binding.tvNewGame.setOnClickListener {
-            chessBoardViewModel.addChessBoard(ChessBoard())
+            val chessBoard = ChessBoard.fromChessBlocs(Utils.getInitialChessBoard())
+
+            // Save to database
+            chessBoardViewModel.addChessBoard(chessBoard)
             val intent = Intent(this, ChessBoarActivity::class.java)
             startActivity(intent)
             Log.d("GameOnboardingActivity", "New Game button clicked")
