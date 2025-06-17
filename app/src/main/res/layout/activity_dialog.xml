@@ -5,29 +5,24 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/transparent"
-    android:paddingStart="32dp"
-    android:paddingTop="100dp"
-    android:paddingEnd="32dp"
-    android:paddingBottom="100dp"
+    android:padding="8dp"
     tools:context=".activity.DialogActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
         android:background="@color/white"
         android:elevation="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:padding="16dp">
 
         <ImageView
             android:id="@+id/ivCross"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="10dp"
-            android:contentDescription="TODO"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="Close"
             android:src="@drawable/ic_cross"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -35,102 +30,87 @@
 
         <TextView
             android:id="@+id/tvWinner"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
             android:background="@color/white_light"
+            android:padding="8dp"
             android:text="Player 1 Won!"
             android:textAlignment="center"
             android:textColor="@color/black"
-            android:textSize="30dp"
+            android:textSize="20sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ivCross" />
 
-        <TextView
-            android:id="@+id/tvPlayer1"
-            android:layout_width="wrap_content"
+        <!-- Player VS Player section -->
+        <LinearLayout
+            android:id="@+id/layout"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="White"
-            android:textSize="30dp"
-            app:layout_constraintEnd_toStartOf="@id/tvVs"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvWinner" />
-
-        <TextView
-            android:id="@+id/tvVs"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="VS"
-            android:textSize="30dp"
-            app:layout_constraintBottom_toBottomOf="@id/tvPlayer1"
-            app:layout_constraintEnd_toStartOf="@id/tvPlayer2"
-            app:layout_constraintStart_toEndOf="@id/tvPlayer1"
-            app:layout_constraintTop_toBottomOf="@+id/tvWinner" />
-
-        <TextView
-            android:id="@+id/tvPlayer2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Black"
-            android:textSize="30dp"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/tvVs"
-            app:layout_constraintTop_toBottomOf="@+id/tvWinner" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvWinner">
+
+            <TextView
+                android:id="@+id/tvPlayer1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="White"
+                android:textStyle="bold"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/tvVs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:text="VS"
+                android:textStyle="bold"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/tvPlayer2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Black"
+                android:textStyle="bold"
+                android:textSize="24sp" />
+        </LinearLayout>
 
         <ImageView
             android:id="@+id/ivTrophy"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:contentDescription="WINNER"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginTop="16dp"
+            android:contentDescription="Winner trophy"
             android:src="@drawable/ic_trophy"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvVs" />
+            app:layout_constraintTop_toBottomOf="@id/layout" />
 
         <TextView
             android:id="@+id/tvNewGame"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="10dp"
-            android:background="@drawable/rounded_corner"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
+            style="@style/DialogButton"
+            android:layout_marginTop="16dp"
             android:text="New Game"
-            android:textAlignment="center"
-            android:textColor="@color/white_light"
-            android:textSize="25dp"
-            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ivTrophy" />
 
         <TextView
             android:id="@+id/tvMainMenu"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="10dp"
-            android:background="@drawable/rounded_corner"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
+            style="@style/DialogButton"
+            android:layout_marginTop="8dp"
             android:text="Main Menu"
-            android:textAlignment="center"
-            android:textColor="@color/white_light"
-            android:textSize="25dp"
-            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvNewGame" />
 
-
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </RelativeLayout>
