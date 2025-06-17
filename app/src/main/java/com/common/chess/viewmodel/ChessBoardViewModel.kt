@@ -67,6 +67,10 @@ class ChessBoardViewModel(application: Application, private val repository: Ches
         Log.d("ChessBoardViewModel", "ChessBoard id : $id removed")
     }
 
+    fun getAllChessBoards() = repository.getAllChessBoards()
+
+    fun getLatestChessBoard() = repository.getLatestChessBoard()
+
 //    suspend fun getNotesCount(): Int {
 //        return repository.getPieceCount()
 //    }

@@ -8,6 +8,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.common.chess.ChessBoard
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ChessDao {
@@ -20,6 +21,12 @@ interface ChessDao {
 
     @Update
     suspend fun update(chessBoard: ChessBoard)
+
+    @Query("SELECT * FROM chess_board ORDER BY timestamp DESC")
+    fun getAllChessBoards(): Flow<List<ChessBoard>>
+
+    @Query("SELECT * FROM chess_board ORDER BY timestamp DESC LIMIT 1")
+    suspend fun getLatestChessBoard(): ChessBoard?
 
     /***
      * check if we have new board then load new board on new game instead of creating new game

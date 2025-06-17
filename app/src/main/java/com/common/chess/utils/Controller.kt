@@ -55,15 +55,6 @@ open class Controller : Application() {
         isAlreadyPlay = false
     }
 
-    fun ChessBoard.toJson(): String {
-        return Gson().toJson(this)
-    }
-
-    fun fromJson(json: String): ChessBoard {
-        return Gson().fromJson(json, ChessBoard::class.java)
-    }
-
-
     /*    fun playMoveSound(moveType: MoveType, isSpeakerOn: Boolean) {
             if (!isSpeakerOn) return
 

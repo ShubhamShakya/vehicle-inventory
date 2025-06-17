@@ -4,6 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.common.chess.roomdb.ChessBoardStatus
 import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import java.util.Calendar
 
 data class ChessBloc(
@@ -42,6 +43,12 @@ data class ChessBoard(
             return ChessBoard(
                 boardStateJson = gson.toJson(chessBlocs)
             )
+        }
+
+        fun toChessBlocs(json: String): List<ChessBloc> {
+            val gson = Gson()
+            val type = object : TypeToken<List<ChessBloc>>() {}.type
+            return gson.fromJson(json, type)
         }
     }
 }
