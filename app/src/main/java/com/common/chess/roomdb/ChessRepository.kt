@@ -10,9 +10,9 @@ import kotlinx.coroutines.withContext
 
 class ChessRepository(private val chessDao: ChessDao) {
 
-//    fun getAllChessBoards() = chessDao.getAllChessBoards()
-//
-//    fun getLatestChessBoard() = chessDao.getLatestChessBoard()
+    fun getAllChessBoards() = chessDao.getAllChessBoards()
+
+    suspend fun getLatestChessBoard() = chessDao.getLatestChessBoard()
 
     suspend fun getBoardCount(): Int {
         return chessDao.getBoardCount()

@@ -22,11 +22,11 @@ interface ChessDao {
     @Update
     suspend fun update(chessBoard: ChessBoard)
 
-//    @Query("SELECT * FROM chess_board ORDER BY timestamp DESC")
-//    fun getAllChessBoards(): Flow<List<ChessBoard>>
-//
-//    @Query("SELECT * FROM chess_board ORDER BY timestamp DESC LIMIT 1")
-//    suspend fun getLatestChessBoard(): ChessBoard?
+    @Query("SELECT * FROM chess_board ORDER BY timestamp DESC")
+    fun getAllChessBoards(): LiveData<List<ChessBoard>>
+
+    @Query("SELECT * FROM chess_board ORDER BY timestamp DESC LIMIT 1")
+    suspend fun getLatestChessBoard(): ChessBoard?
 
     /***
      * check if we have new board then load new board on new game instead of creating new game

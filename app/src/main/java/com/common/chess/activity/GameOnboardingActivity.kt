@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.activity.viewModels
 import com.common.chess.ChessBoard
@@ -18,6 +19,7 @@ import com.common.chess.viewmodel.ChessViewModelFactory
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.core.view.isVisible
 
 class GameOnboardingActivity : BaseCompatActivity() {
     private lateinit var binding: ActivityGameOnboardingBinding
@@ -105,7 +107,7 @@ class GameOnboardingActivity : BaseCompatActivity() {
     }
 
     private fun toggleSpinnerVisibility() {
-        binding.spinnerSavedGames.visibility = if (binding.spinnerSavedGames.visibility == View.VISIBLE) {
+        binding.spinnerSavedGames.visibility = if (binding.spinnerSavedGames.isVisible) {
             View.GONE
         } else {
             View.VISIBLE
