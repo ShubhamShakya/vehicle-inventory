@@ -85,5 +85,5 @@
     <string name="enter_player_name">Enter player name</string>
     <string name="player_name">Player name</string>
     <string name="ok">OK</string>
-    <string name="select_game_to_load">Select game to load</string>
+    <string name="select_game_to_load">Select a saved game</string>
 </resources>
