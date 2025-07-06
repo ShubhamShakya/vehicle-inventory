@@ -1,15 +1,21 @@
 package com.common.chess.activity
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.activity.viewModels
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import com.common.chess.ChessBoard
 import com.common.chess.R
 import com.common.chess.databinding.ActivityGameOnboardingBinding
+import com.common.chess.databinding.SpinnerDropdownItemBinding
+import com.common.chess.databinding.SpinnerItemBinding
 import com.common.chess.roomdb.ChessDatabase
 import com.common.chess.roomdb.ChessRepository
 import com.common.chess.utils.Controller
@@ -19,7 +25,6 @@ import com.common.chess.viewmodel.ChessViewModelFactory
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import androidx.core.view.isVisible
 
 class GameOnboardingActivity : BaseCompatActivity() {
     private lateinit var binding: ActivityGameOnboardingBinding
@@ -58,7 +63,8 @@ class GameOnboardingActivity : BaseCompatActivity() {
         }
 
         binding.tvResumeGame.setOnClickListener {
-            toggleSpinnerVisibility()
+            binding.spinnerSavedGames.visibility =
+                if (binding.spinnerSavedGames.isVisible) View.GONE else View.VISIBLE
             Log.d("GameOnboardingActivity", "Resume Game button clicked")
         }
     }
@@ -67,8 +73,7 @@ class GameOnboardingActivity : BaseCompatActivity() {
         binding.spinnerSavedGames.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 if (position > 0) { // Skip the hint item
-                    val selectedGame = savedGamesList[position - 1]
-                    startChessActivity(selectedGame)
+                    startChessActivity(savedGamesList[position - 1])
                 }
             }
 
@@ -80,18 +85,50 @@ class GameOnboardingActivity : BaseCompatActivity() {
         chessBoardViewModel.getAllChessBoards().observe(this) { chessBoards ->
             savedGamesList = chessBoards
 
-            // Create spinner items with a hint as first item
-            val spinnerItems = mutableListOf(getString(R.string.select_game_to_load))
-            spinnerItems.addAll(chessBoards.map {
-                SimpleDateFormat("MMM dd, HH:mm", Locale.getDefault()).format(Date(it.timestamp))
-            })
+            val spinnerItems = mutableListOf(getString(R.string.select_game_to_load)).apply {
+                addAll(chessBoards.map {
+                    SimpleDateFormat("MMM dd, HH:mm", Locale.getDefault()).format(Date(it.timestamp))
+                })
+            }
 
-            val adapter = ArrayAdapter(
+            val adapter = object : ArrayAdapter<String>(
                 this,
-                android.R.layout.simple_spinner_item,
+                R.layout.spinner_item,
                 spinnerItems
-            ).apply {
-                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            ) {
+                override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
+                    val binding = convertView?.tag as? SpinnerDropdownItemBinding ?: run {
+                        val inflater = layoutInflater
+                        SpinnerDropdownItemBinding.inflate(inflater, parent, false).apply {
+                            root.tag = this
+                        }
+                    }
+
+                    binding.text1.text = getItem(position)
+                    binding.text1.setTextColor(
+                        if (position == 0) getColor(R.color.white)
+                        else ContextCompat.getColor(this@GameOnboardingActivity, R.color.permanent_black)
+                    )
+
+                    return binding.root
+                }
+
+                override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                    val binding = convertView?.tag as? SpinnerItemBinding ?: run {
+                        val inflater = layoutInflater
+                        SpinnerItemBinding.inflate(inflater, parent, false).apply {
+                            root.tag = this
+                        }
+                    }
+
+                    binding.text1.text = getItem(position)
+                    binding.text1.setTextColor(
+                        if (position == 0) getColor(R.color.white)
+                        else ContextCompat.getColor(this@GameOnboardingActivity, R.color.permanent_black)
+                    )
+
+                    return binding.root
+                }
             }
 
             binding.spinnerSavedGames.adapter = adapter
@@ -100,17 +137,10 @@ class GameOnboardingActivity : BaseCompatActivity() {
 
     private fun startChessActivity(chessBoard: ChessBoard) {
         val chessBlocs = ChessBoard.toChessBlocs(chessBoard.boardStateJson)
-        val intent = Intent(this, ChessBoarActivity::class.java).apply {
-            putExtra("CHESS_BLOCS", ArrayList(chessBlocs))
-        }
-        startActivity(intent)
-    }
-
-    private fun toggleSpinnerVisibility() {
-        binding.spinnerSavedGames.visibility = if (binding.spinnerSavedGames.isVisible) {
-            View.GONE
-        } else {
-            View.VISIBLE
-        }
+        startActivity(
+            Intent(this, ChessBoarActivity::class.java).apply {
+                putExtra("CHESS_BLOCS", ArrayList(chessBlocs))
+            }
+        )
     }
 }
