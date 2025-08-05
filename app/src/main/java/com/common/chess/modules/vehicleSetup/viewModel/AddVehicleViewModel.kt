@@ -3,8 +3,13 @@ package com.common.chess.modules.vehicleSetup.viewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.common.chess.modules.roomDb.VehicleRepository
+import com.common.chess.modules.roomDb.models.VehicleModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
-class AddVehicleViewModel : ViewModel() {
+class AddVehicleViewModel(private val repository: VehicleRepository) : ViewModel() {
 
     // Backing field (private)
     private val _selectedBrand = MutableLiveData<Int?>()
@@ -36,5 +41,15 @@ class AddVehicleViewModel : ViewModel() {
     // Function to update selection
     fun selectFuel(brand: Int) {
         _selectedFuel.value = brand
+    }
+
+    private val _insertStatus = MutableLiveData<Boolean>()
+    val insertStatus: LiveData<Boolean> = _insertStatus
+
+    fun insert(vehicle: VehicleModel) {
+        viewModelScope.launch(Dispatchers.IO) {
+            repository.insert(vehicle)
+            _insertStatus.postValue(true) // Notify success
+        }
     }
 }

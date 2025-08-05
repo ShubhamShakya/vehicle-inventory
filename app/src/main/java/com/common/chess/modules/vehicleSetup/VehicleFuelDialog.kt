@@ -14,7 +14,7 @@ import com.common.chess.databinding.ItemVehicleBrandBinding
 import com.common.chess.modules.vehicleSetup.viewModel.AddVehicleViewModel
 
 class VehicleFuelDialog(
-    private val brands: List<String>
+    private val fuelTypes: List<String>
 ) : DialogFragment() {
 
     private lateinit var binding: DialogVehicleBrandSelectorBinding
@@ -34,15 +34,15 @@ class VehicleFuelDialog(
         binding = DialogVehicleBrandSelectorBinding.inflate(inflater, container, false)
 
         binding.rvBrands.layoutManager = LinearLayoutManager(requireContext())
-        val adapter = VehicleBrandAdapter(brands) { selectedBrand ->
-            viewModel.selectFuel(selectedBrand) // Update Activity ViewModel
+        val adapter = VehicleBrandAdapter(fuelTypes) { selectedFuel ->
+            viewModel.selectFuel(selectedFuel) // Update Activity ViewModel
             dismiss() // Close dialog
         }
 
         binding.rvBrands.adapter = adapter
 
         // Observe LiveData to update selection
-        viewModel.selectedModel.observe(viewLifecycleOwner) { selected ->
+        viewModel.selectedFuel.observe(viewLifecycleOwner) { selected ->
             adapter.setSelectedFuel(selected!!)
         }
 

@@ -1,49 +1,56 @@
 package com.common.chess.modules.roomDb
 
-import android.icu.util.VersionInfo
+import android.util.Log
 import androidx.lifecycle.LiveData
-import com.common.chess.ChessBoard
 import com.common.chess.modules.roomDb.models.VehicleModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-class VehicleRepository(private val chessDao: VehicleDao) {
+class VehicleRepository(private val vehicleDao: VehicleDao) {
 
-    fun getAllVehicles() = chessDao.getAllVehicles()
+    fun getAllVehicles() = vehicleDao.getAllVehicles()
 
-    suspend fun getLatestVehicleModel() = chessDao.getLatestVehicleModel()
+    suspend fun getLatestVehicleModel() = vehicleDao.getLatestVehicleModel()
 
     suspend fun getVehiclesCount(): Int {
-        return chessDao.getVehiclesCount()
+        return vehicleDao.getVehiclesCount()
     }
 
     fun getVehicleModelById(boardId: Int): VehicleModel {
-        return chessDao.getVehicleModelById(boardId)
+        return vehicleDao.getVehicleModelById(boardId)
     }
 
     suspend fun update(vehicleModel: VehicleModel) {
-        chessDao.update(vehicleModel)
+        vehicleDao.update(vehicleModel)
     }
 
     suspend fun getVehicleCountByFuelType(status: VehicleFuelType): Int {
-        return chessDao.getVehicleCountByStatus(status)
+        return vehicleDao.getVehicleCountByStatus(status)
     }
 
     suspend fun getVehiclesByFuelType(status: VehicleFuelType): List<VehicleModel> {
-        return chessDao.getVehicleByFuelType(status)
+        return vehicleDao.getVehicleByFuelType(status)
     }
 
     fun getVehiclesByStatusLiveData(status: VehicleFuelType): LiveData<List<VehicleModel>> {
-        return chessDao.getVehiclesByStatusLiveData(status)
+        return vehicleDao.getVehiclesByStatusLiveData(status)
     }
 
     suspend fun deleteAllVehicles() {
-        chessDao.deleteAllVehicles()
+        vehicleDao.deleteAllVehicles()
     }
 
     suspend fun deleteVehicle(vehicle: VehicleModel) {
-        chessDao.delete(vehicle)
+        vehicleDao.delete(vehicle)
     }
 
     suspend fun deleteVehicleById(boardId: Int) {
-        chessDao.deleteVehicleById(boardId)
+        vehicleDao.deleteVehicleById(boardId)
+    }
+
+    suspend fun insert(vehicleModel: VehicleModel) {
+        withContext(Dispatchers.IO) {
+            vehicleDao.insert(vehicleModel)
+        }
     }
 }

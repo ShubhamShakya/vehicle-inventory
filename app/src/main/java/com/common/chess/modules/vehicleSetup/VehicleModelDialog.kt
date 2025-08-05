@@ -14,7 +14,7 @@ import com.common.chess.databinding.ItemVehicleBrandBinding
 import com.common.chess.modules.vehicleSetup.viewModel.AddVehicleViewModel
 
 class VehicleModelDialog(
-    private val brands: List<String>
+    private val models: List<String>
 ) : DialogFragment() {
 
     private lateinit var binding: DialogVehicleBrandSelectorBinding
@@ -34,8 +34,8 @@ class VehicleModelDialog(
         binding = DialogVehicleBrandSelectorBinding.inflate(inflater, container, false)
 
         binding.rvBrands.layoutManager = LinearLayoutManager(requireContext())
-        val adapter = VehicleBrandAdapter(brands) { selectedBrand ->
-            viewModel.selectModel(selectedBrand) // Update Activity ViewModel
+        val adapter = VehicleModelAdapter(models) { selectedModel ->
+            viewModel.selectModel(selectedModel) // Update Activity ViewModel
             dismiss() // Close dialog
         }
 
@@ -43,7 +43,7 @@ class VehicleModelDialog(
 
         // Observe LiveData to update selection
         viewModel.selectedModel.observe(viewLifecycleOwner) { selected ->
-            adapter.setSelectedFuel(selected!!)
+            adapter.setSelectedModel(selected!!)
         }
 
         binding.btnClose.setOnClickListener { dismiss() }
@@ -51,10 +51,10 @@ class VehicleModelDialog(
         return binding.root
     }
 
-    class VehicleBrandAdapter(
+    class VehicleModelAdapter(
         private val items: List<String>,
         private val onClick: (Int) -> Unit
-    ) : RecyclerView.Adapter<VehicleBrandAdapter.BrandViewHolder>() {
+    ) : RecyclerView.Adapter<VehicleModelAdapter.BrandViewHolder>() {
 
         private var selectedPosition = -1
 
@@ -105,7 +105,7 @@ class VehicleModelDialog(
 
         override fun getItemCount() = items.size
 
-        fun setSelectedFuel(brand: Int) {
+        fun setSelectedModel(brand: Int) {
             selectedPosition = brand
             notifyDataSetChanged()
         }
