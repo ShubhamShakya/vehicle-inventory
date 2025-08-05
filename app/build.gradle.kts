@@ -8,12 +8,12 @@ plugins {
 
 android {
     namespace = "com.common.chess"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.common.chess"
         minSdk = 28
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
     }
@@ -62,6 +62,7 @@ dependencies {
     // Room
     implementation (libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
+    implementation(libs.androidx.activity)
     ksp(libs.androidx.room.compiler)
 
 

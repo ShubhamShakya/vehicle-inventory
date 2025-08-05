@@ -1,0 +1,21 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Light primary background -->
+    <solid android:color="#E6F0FF"/> <!-- very light blue, 10% opacity look -->
+
+    <!-- Primary border -->
+    <stroke
+        android:width="2dp"
+        android:color="#1976D2"/> <!-- Material Blue 700 -->
+
+    <!-- Rounded corners -->
+    <corners android:radius="16dp" />
+
+    <!-- Optional shadow/elevation effect if you want slight card feel -->
+    <padding
+        android:left="4dp"
+        android:top="4dp"
+        android:right="4dp"
+        android:bottom="4dp"/>
+</shape>

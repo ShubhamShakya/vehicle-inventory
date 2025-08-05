@@ -16,4 +16,73 @@
         <item name="android:padding">4dp</item>
     </style>
 
+    <style name="TextInputLayoutDropDownOutlinedBox_Style" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">90dp</item>
+        <item name="android:textColorHint">@color/title_color_code</item>
+        <item name="android:textColor">@color/text_color</item>
+        <item name="android:gravity">start</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/satoshi_regular</item>
+        <item name="fontFamily">@font/satoshi_regular</item>
+        <item name="hintTextColor">@color/title_color_code</item>
+        <item name="boxBackgroundColor">@color/white</item>
+        <item name="boxStrokeColor">@color/box_stroke_color</item>
+        <item name="hintEnabled">true</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1dp</item>
+        <!-- Corner radius settings -->
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+    </style>
+
+    <style name="TextInputLayoutDropDownOutlinedBox_Style_Dense" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">90dp</item>
+        <item name="android:textColorHint">@color/title_color_code</item>
+        <item name="android:textColor">@color/text_color</item>
+        <item name="android:gravity">start</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/satoshi_regular</item>
+        <item name="fontFamily">@font/satoshi_regular</item>
+        <item name="hintTextColor">@color/title_color_code</item>
+        <item name="boxBackgroundColor">@color/white</item>
+        <item name="boxStrokeColor">@color/box_stroke_color</item>
+        <item name="hintEnabled">true</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1dp</item>
+        <!-- Corner radius settings -->
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+    </style>
+
+    <style name="TextInputEditTextOutlinedBox_Layout" parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">65dp</item>
+        <item name="android:textColor">@color/text_color</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="maxLines">1</item>
+        <item name="hintTextColor">@color/title_color_code</item>
+        <item name="android:layout_margin">-16dp</item>
+        <!--        <item name="android:fontFamily">@font/karla_regular</item>-->
+        <!--        <item name="fontFamily">@font/karla_regular</item>-->
+        <item name="android:fontFamily">@font/satoshi_regular</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColorHint">@color/title_color_code</item>
+    </style>
+
+    <style name="FullScreenBottomSheetDialog" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/FullScreenBottomSheetStyle</item>
+    </style>
+
+    <style name="FullScreenBottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:layout_height">match_parent</item>
+        <item name="behavior_peekHeight">0dp</item>
+    </style>
+
+
 </resources>

@@ -193,4 +193,16 @@
     <color name="violet">#EE82EE</color>
     <color name="sky_blue">#87CEEB</color>
     <color name="lime_green">#32CD32</color>
+
+    //vehicle colors
+    <color name="filter_stroke_color">@color/gray</color>
+    <color name="fab_color">#1381FF</color>
+    <color name="vehicle_header">#F1F5F9</color>
+    <color name="text_color">#94A3B8</color>
+    <color name="drop_down_color">#64748B</color>
+    <color name="box_stroke_color1">#E2E8F0</color>
+    <color name="box_stroke_focused">#E2E8F0</color>
+    <color name="box_stroke_unfocused">#E2E8F0</color>
+
+
 </resources>
