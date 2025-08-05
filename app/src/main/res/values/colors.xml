@@ -203,6 +203,8 @@
     <color name="box_stroke_color1">#E2E8F0</color>
     <color name="box_stroke_focused">#E2E8F0</color>
     <color name="box_stroke_unfocused">#E2E8F0</color>
+    <color name="unselected_color">@color/white</color>
+    <color name="selected_color">#1381FF</color>
 
 
 </resources>

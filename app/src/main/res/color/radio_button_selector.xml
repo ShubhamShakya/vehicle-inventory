@@ -1,0 +1,6 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Selected: Blue stroke + fill -->
+    <item android:color="@color/selected_color" android:state_checked="true"/>
+    <!-- Default: System color (gray) -->
+    <item android:color="?attr/colorControlNormal"/>
+</selector>

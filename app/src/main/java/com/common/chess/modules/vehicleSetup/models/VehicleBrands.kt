@@ -12,6 +12,14 @@ object Vehicle {
         0 to "Other"
     )
 
+    fun getBrandTitleByIndex(index: Int): String {
+        return if (index in brands.indices) {
+            brands[index].second
+        } else {
+            "Unknown"
+        }
+    }
+
     val modelList = listOf(
         "Activa 4G",
         "Activa 5G",
@@ -21,10 +29,26 @@ object Vehicle {
         "Activa H-Smart"
     )
 
+    fun getModelTitleByIndex(index: Int): String {
+        return if (index in modelList.indices) {
+            modelList[index]
+        } else {
+            "Unknown Model"
+        }
+    }
+
     val fuelTypeList = listOf(
         "Petrol",
         "Electric",
         "Diesel",
         "CNG"
     )
+
+    fun getFuelTypeTitleByIndex(index: Int): String {
+        return if (index in fuelTypeList.indices) {
+            fuelTypeList[index]
+        } else {
+            "Unknown Fuel Type"
+        }
+    }
 }

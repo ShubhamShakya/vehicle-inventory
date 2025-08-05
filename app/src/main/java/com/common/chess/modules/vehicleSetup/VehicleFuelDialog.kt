@@ -1,0 +1,114 @@
+package com.common.chess.modules.vehicleSetup
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.DialogFragment
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.common.chess.R
+import com.common.chess.databinding.DialogVehicleBrandSelectorBinding
+import com.common.chess.databinding.ItemVehicleBrandBinding
+import com.common.chess.modules.vehicleSetup.viewModel.AddVehicleViewModel
+
+class VehicleFuelDialog(
+    private val brands: List<String>
+) : DialogFragment() {
+
+    private lateinit var binding: DialogVehicleBrandSelectorBinding
+    lateinit var viewModel: AddVehicleViewModel
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setStyle(STYLE_NORMAL, R.style.SlideUpDialog)
+        viewModel = ViewModelProvider(requireActivity())[AddVehicleViewModel::class.java]
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = DialogVehicleBrandSelectorBinding.inflate(inflater, container, false)
+
+        binding.rvBrands.layoutManager = LinearLayoutManager(requireContext())
+        val adapter = VehicleBrandAdapter(brands) { selectedBrand ->
+            viewModel.selectFuel(selectedBrand) // Update Activity ViewModel
+            dismiss() // Close dialog
+        }
+
+        binding.rvBrands.adapter = adapter
+
+        // Observe LiveData to update selection
+        viewModel.selectedModel.observe(viewLifecycleOwner) { selected ->
+            adapter.setSelectedFuel(selected!!)
+        }
+
+        binding.btnClose.setOnClickListener { dismiss() }
+
+        return binding.root
+    }
+
+    class VehicleBrandAdapter(
+        private val items: List<String>,
+        private val onClick: (Int) -> Unit
+    ) : RecyclerView.Adapter<VehicleBrandAdapter.BrandViewHolder>() {
+
+        private var selectedPosition = -1
+
+        inner class BrandViewHolder(val binding: ItemVehicleBrandBinding) :
+            RecyclerView.ViewHolder(binding.root)
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BrandViewHolder {
+            val binding = ItemVehicleBrandBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            return BrandViewHolder(binding)
+        }
+
+        override fun onBindViewHolder(holder: BrandViewHolder, position: Int) {
+            val  brandName = items[position]
+            val binding = holder.binding
+
+            val iconRes = 0
+            if (iconRes != 0) {
+                binding.ivBrand.visibility = View.VISIBLE
+                binding.ivBrand.setImageResource(iconRes)
+            } else {
+                binding.ivBrand.setImageDrawable(null)
+                binding.ivBrand.visibility = View.GONE
+            }
+
+            binding.tvBrand.text = brandName
+            binding.rbSelect.isChecked = position == selectedPosition
+
+            // Row background based on selection
+            val context = binding.root.context
+            binding.brandContainer.apply {
+                background = null // reset MaterialCardView's internal background
+                setBackgroundResource(
+                    if (position == selectedPosition)
+                        R.drawable.selected_brand_bg
+                    else
+                        R.drawable.unselected_brand_bg
+                )
+            }
+
+            binding.brandContainer.setOnClickListener {
+                val previousPosition = selectedPosition
+                selectedPosition = position
+                notifyItemChanged(previousPosition)
+                notifyItemChanged(position)
+                onClick(selectedPosition)
+            }
+        }
+
+        override fun getItemCount() = items.size
+
+        fun setSelectedFuel(brand: Int) {
+            selectedPosition = brand
+            notifyDataSetChanged()
+        }
+    }
+
+}

@@ -110,8 +110,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:enabled="false"
                     android:hint="Model"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:endIconDrawable="@drawable/drop_down"
                     app:endIconTint="@color/drop_down_color"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -120,9 +121,14 @@
                     app:placeholderTextColor="@color/text_color">
 
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/etModel"
                         style="@style/TextInputEditTextOutlinedBox_Layout"
                         android:text="Select a Model"
-                        android:inputType="textPersonName" />
+                        android:focusable="false"
+                        android:cursorVisible="false"
+                        android:clickable="false"
+                        android:longClickable="false"
+                        android:inputType="none" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -132,7 +138,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:enabled="false"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:hint="Fuel Type"
                     app:endIconDrawable="@drawable/drop_down"
                     app:endIconTint="@color/drop_down_color"
@@ -142,9 +149,14 @@
                     app:placeholderTextColor="@color/text_color">
 
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/etFuel"
                         style="@style/TextInputEditTextOutlinedBox_Layout"
-                        android:text="Select fuel type"
-                        android:inputType="textPersonName" />
+                        android:text="Select Fuel Type"
+                        android:focusable="false"
+                        android:cursorVisible="false"
+                        android:clickable="false"
+                        android:longClickable="false"
+                        android:inputType="none" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 

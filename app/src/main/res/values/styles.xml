@@ -75,14 +75,22 @@
         <item name="android:textColorHint">@color/title_color_code</item>
     </style>
 
-    <style name="FullScreenBottomSheetDialog" parent="Theme.Design.Light.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/FullScreenBottomSheetStyle</item>
+    <style name="FullScreenBottomSheetDialog" parent="Theme.MaterialComponents.Light.BottomSheetDialog">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="backgroundTint">@android:color/white</item>
     </style>
 
-    <style name="FullScreenBottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
-        <item name="android:layout_height">match_parent</item>
-        <item name="behavior_peekHeight">0dp</item>
+    <style name="SlideUpDialog" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/SlideUpAnimation</item>
     </style>
 
-
+    <style name="SlideUpAnimation">
+        <item name="android:windowEnterAnimation">@anim/slide_up</item>
+        <item name="android:windowExitAnimation">@anim/slide_down</item>
+    </style>
 </resources>
