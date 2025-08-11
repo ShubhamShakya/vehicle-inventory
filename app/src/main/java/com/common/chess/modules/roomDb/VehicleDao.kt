@@ -7,7 +7,6 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import com.common.chess.ChessBoard
 import com.common.chess.modules.roomDb.models.VehicleModel
 
 @Dao
