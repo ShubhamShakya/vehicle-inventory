@@ -1,7 +1,7 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="horizontal"
     android:background="@color/vehicle_header"
     android:divider="?android:attr/dividerHorizontal"
@@ -12,7 +12,10 @@
         android:layout_height="wrap_content"
         android:layout_weight="2"
         android:padding="12dp"
+        android:textColor="@color/text_color_new"
         android:text="Model &amp; Brand"
+        android:fontFamily="@font/satoshi_medium"
+        app:fontFamily="@font/satoshi_medium"
         android:textStyle="bold"
         android:textSize="14sp"/>
 
@@ -21,7 +24,10 @@
         android:layout_height="wrap_content"
         android:padding="12dp"
         android:layout_weight="2"
+        android:textColor="@color/text_color_new"
         android:text="Vehicle Number"
+        android:fontFamily="@font/satoshi_medium"
+        app:fontFamily="@font/satoshi_medium"
         android:textStyle="bold"
         android:textSize="14sp"/>
 
@@ -29,7 +35,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:padding="12dp"
-        android:layout_weight="1"
+        android:layout_weight="2"
+        android:fontFamily="@font/satoshi_medium"
+        app:fontFamily="@font/satoshi_medium"
+        android:textColor="@color/text_color_new"
         android:text="Fuel Type"
         android:textStyle="bold"
         android:textSize="14sp"/>
@@ -39,6 +48,9 @@
         android:layout_height="wrap_content"
         android:padding="12dp"
         android:layout_weight="2"
+        android:fontFamily="@font/satoshi_medium"
+        app:fontFamily="@font/satoshi_medium"
+        android:textColor="@color/text_color_new"
         android:text="Year of Purchase"
         android:textStyle="bold"
         android:textSize="14sp"/>

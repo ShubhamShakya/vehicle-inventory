@@ -28,6 +28,8 @@
             android:layout_weight="1"
             android:layout_marginStart="16dp"
             android:text="Brand Name"
+            android:fontFamily="@font/satoshi_medium"
+            app:fontFamily="@font/satoshi_medium"
             android:textSize="16sp"
             android:textColor="@android:color/black"/>
 

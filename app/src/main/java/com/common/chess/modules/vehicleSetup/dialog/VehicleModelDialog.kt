@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.DialogFragment
@@ -98,10 +99,15 @@ class VehicleModelDialog(
             binding.brandContainer.apply {
                 background = null // reset MaterialCardView's internal background
                 setBackgroundResource(
-                    if (position == selectedPosition)
+                    if (position == selectedPosition) {
+                        binding.tvBrand.typeface =
+                            ResourcesCompat.getFont(context, R.font.satoshi_bold)
                         R.drawable.selected_brand_bg
-                    else
+                    } else {
+                        binding.tvBrand.typeface =
+                            ResourcesCompat.getFont(context, R.font.satoshi_medium)
                         R.drawable.unselected_brand_bg
+                    }
                 )
             }
 

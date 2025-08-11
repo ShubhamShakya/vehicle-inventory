@@ -174,7 +174,8 @@
                     app:layout_constraintTop_toBottomOf="@+id/tilFuel">
 
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        style="@style/TextInputEditTextOutlinedBox_Layout"
+                        android:id="@+id/etVehicleNumber"
+                        style="@style/TextInputEditTextOutlinedBox_Layout_Black"
                         android:inputType="textPersonName" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -210,7 +211,8 @@
                     app:placeholderTextColor="@color/text_color">
 
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        style="@style/TextInputEditTextOutlinedBox_Layout"
+                        style="@style/TextInputEditTextOutlinedBox_Layout_Black"
+                        android:id="@+id/etYearOfPurchase"
                         android:inputType="textPersonName" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -231,7 +233,8 @@
                     app:placeholderTextColor="@color/text_color">
 
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        style="@style/TextInputEditTextOutlinedBox_Layout"
+                        android:id="@+id/etOwnerName"
+                        style="@style/TextInputEditTextOutlinedBox_Layout_Black"
                         android:inputType="textPersonName" />
 
                 </com.google.android.material.textfield.TextInputLayout>

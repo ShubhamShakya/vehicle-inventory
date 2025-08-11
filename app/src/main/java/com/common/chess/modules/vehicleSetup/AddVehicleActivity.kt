@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.ViewModelProvider
 import com.common.chess.R
 import com.common.chess.databinding.ActivityAddVehicleNewBinding
@@ -87,6 +88,16 @@ class AddVehicleActivity : BaseCompatActivity() {
                 Toast.makeText(this, "Vehicle saved successfully", Toast.LENGTH_SHORT).show()
                 finish()
             }
+        }
+
+        binding.etVehicleNumber.addTextChangedListener {
+            binding.etVehicleNumber.typeface = ResourcesCompat.getFont(this, R.font.satoshi_bold)
+        }
+        binding.etYearOfPurchase.addTextChangedListener {
+            binding.etVehicleNumber.typeface = ResourcesCompat.getFont(this, R.font.satoshi_bold)
+        }
+        binding.etOwnerName.addTextChangedListener {
+            binding.etVehicleNumber.typeface = ResourcesCompat.getFont(this, R.font.satoshi_bold)
         }
     }
 

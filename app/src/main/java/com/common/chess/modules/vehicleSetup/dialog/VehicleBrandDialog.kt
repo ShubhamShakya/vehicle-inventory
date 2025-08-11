@@ -4,8 +4,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -72,7 +74,8 @@ class VehicleBrandDialog(
             RecyclerView.ViewHolder(binding.root)
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BrandViewHolder {
-            val binding = ItemVehicleBrandBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            val binding =
+                ItemVehicleBrandBinding.inflate(LayoutInflater.from(parent.context), parent, false)
             return BrandViewHolder(binding)
         }
 
@@ -96,10 +99,15 @@ class VehicleBrandDialog(
             binding.brandContainer.apply {
                 background = null // reset MaterialCardView's internal background
                 setBackgroundResource(
-                    if (position == selectedPosition)
+                    if (position == selectedPosition) {
+                        binding.tvBrand.typeface =
+                            ResourcesCompat.getFont(context, R.font.satoshi_bold)
                         R.drawable.selected_brand_bg
-                    else
+                    } else {
+                        binding.tvBrand.typeface =
+                            ResourcesCompat.getFont(context, R.font.satoshi_medium)
                         R.drawable.unselected_brand_bg
+                    }
                 )
             }
 
