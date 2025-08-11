@@ -17,7 +17,7 @@
     <color name="heading_text">@color/label_color_new</color>
     <color name="white_light3">@color/off_white_new</color>
 
-    <color name="colorPrimary">@color/theme_color_new</color>
+    <color name="colorPrimary">@color/fab_color</color>
 
     <color name="edit_text_color">@color/hint_color_new</color>
     <color name="search_address_label_color">@color/hint_color_new</color>

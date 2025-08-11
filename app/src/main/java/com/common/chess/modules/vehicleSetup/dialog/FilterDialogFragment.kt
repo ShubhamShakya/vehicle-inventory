@@ -9,7 +9,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.common.chess.R
 import com.common.chess.databinding.DialogFilterBinding
@@ -53,7 +52,6 @@ class FilterDialogFragment : DialogFragment() {
     }
 
     private fun setupTabs() {
-
         binding.btnBrand.setOnClickListener {
             highlightSelectedTab(binding.btnBrand)
             showBrandList()

@@ -112,9 +112,16 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/tab_min_height</item>
         <item name="android:gravity">center_vertical|start</item>
-        <item name="android:paddingHorizontal">@dimen/padding_medium</item>
+        <item name="android:fontFamily">@font/satoshi_bold</item>
+        <item name="android:paddingHorizontal">@dimen/padding_large</item>
         <item name="android:textColor">@color/black</item>
     </style>
+
+    <style name="CustomCheckboxStyle" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="colorControlActivated">@color/fab_color</item> <!-- box fill -->
+        <item name="android:buttonTintMode">src_in</item>
+    </style>
+
 
 
 </resources>

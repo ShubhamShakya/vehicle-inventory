@@ -21,6 +21,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Filter"
+            android:fontFamily="@font/satoshi_bold"
+            app:fontFamily="@font/satoshi_bold"
             android:textColor="@color/black"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -38,11 +40,9 @@
         android:id="@+id/leftTabs"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="83dp"
         android:background="@color/white"
         android:backgroundTint="@color/white"
         android:orientation="vertical"
-        android:translationZ="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/layoutHeader"
@@ -51,6 +51,7 @@
         <TextView
             android:id="@+id/btnBrand"
             style="@style/FilterTabButton"
+            android:paddingVertical="24dp"
             android:text="Brand" />
 
         <View
@@ -67,6 +68,7 @@
         <TextView
             android:id="@+id/btnFuel"
             style="@style/FilterTabButton"
+            android:paddingVertical="24dp"
             android:text="Fuel Type" />
     </LinearLayout>
 
@@ -99,6 +101,7 @@
         android:orientation="horizontal"
         android:padding="@dimen/padding_large"
         android:weightSum="2"
+        android:translationZ="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
