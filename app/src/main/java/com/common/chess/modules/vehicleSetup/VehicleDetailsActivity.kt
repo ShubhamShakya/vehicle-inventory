@@ -16,7 +16,7 @@ import com.common.chess.modules.vehicleSetup.adapter.VehicleAdapter
 import com.common.chess.modules.vehicleSetup.dialog.FilterDialogFragment
 import com.common.chess.modules.vehicleSetup.viewModel.AddVehicleViewModel
 
-class VehicleDetailsActivity : AppCompatActivity() {
+class VehicleDetailsActivity : BaseCompatActivity() {
 
     lateinit var binding: ActivityVehicleDetailsBinding
     lateinit var viewModel: AddVehicleViewModel
@@ -43,6 +43,12 @@ class VehicleDetailsActivity : AppCompatActivity() {
 
         viewModel.getAllVehicles().observe(this) {
             adapter.setVehicles(it)
+        }
+        viewModel.getAllVehiclesCount().observe(this) {
+            binding.totalVehicleCount.text = it.toString()
+        }
+        viewModel.getAllEVVehiclesCount(1).observe(this) {
+            binding.totalEVCount.text = it.toString()
         }
 
         binding.addVehicleBtn.setOnClickListener {

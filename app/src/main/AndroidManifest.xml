@@ -17,6 +17,9 @@
         android:theme="@style/Theme.Chess"
         tools:targetApi="31">
         <activity
+            android:name=".modules.vehicleSetup.BaseCompatActivity"
+            android:exported="false" />
+        <activity
             android:name=".modules.vehicleSetup.VehicleDetailsActivity"
             android:exported="true">
             <intent-filter>
@@ -38,7 +41,7 @@
         <activity
             android:name=".activity.ChessBoarActivity"
             android:exported="true"
-            android:theme="@style/Theme.Chess"></activity>
+            android:theme="@style/Theme.Chess" />
         <activity
             android:name=".activity.SettingsActivity"
             android:exported="false" />

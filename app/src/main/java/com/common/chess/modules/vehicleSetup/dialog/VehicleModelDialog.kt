@@ -1,9 +1,11 @@
-package com.common.chess.modules.vehicleSetup
+package com.common.chess.modules.vehicleSetup.dialog
 
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -13,8 +15,8 @@ import com.common.chess.databinding.DialogVehicleBrandSelectorBinding
 import com.common.chess.databinding.ItemVehicleBrandBinding
 import com.common.chess.modules.vehicleSetup.viewModel.AddVehicleViewModel
 
-class VehicleFuelDialog(
-    private val fuelTypes: List<String>
+class VehicleModelDialog(
+    private val models: List<String>
 ) : DialogFragment() {
 
     private lateinit var binding: DialogVehicleBrandSelectorBinding
@@ -34,16 +36,16 @@ class VehicleFuelDialog(
         binding = DialogVehicleBrandSelectorBinding.inflate(inflater, container, false)
 
         binding.rvBrands.layoutManager = LinearLayoutManager(requireContext())
-        val adapter = VehicleBrandAdapter(fuelTypes) { selectedFuel ->
-            viewModel.selectFuel(selectedFuel) // Update Activity ViewModel
+        val adapter = VehicleModelAdapter(models) { selectedModel ->
+            viewModel.selectModel(selectedModel) // Update Activity ViewModel
             dismiss() // Close dialog
         }
 
         binding.rvBrands.adapter = adapter
 
         // Observe LiveData to update selection
-        viewModel.selectedFuel.observe(viewLifecycleOwner) { selected ->
-            adapter.setSelectedFuel(selected!!)
+        viewModel.selectedModel.observe(viewLifecycleOwner) { selected ->
+            adapter.setSelectedModel(selected!!)
         }
 
         binding.btnClose.setOnClickListener { dismiss() }
@@ -51,10 +53,19 @@ class VehicleFuelDialog(
         return binding.root
     }
 
-    class VehicleBrandAdapter(
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, windowInsets ->
+            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+    }
+
+    class VehicleModelAdapter(
         private val items: List<String>,
         private val onClick: (Int) -> Unit
-    ) : RecyclerView.Adapter<VehicleBrandAdapter.BrandViewHolder>() {
+    ) : RecyclerView.Adapter<VehicleModelAdapter.BrandViewHolder>() {
 
         private var selectedPosition = -1
 
@@ -105,7 +116,7 @@ class VehicleFuelDialog(
 
         override fun getItemCount() = items.size
 
-        fun setSelectedFuel(brand: Int) {
+        fun setSelectedModel(brand: Int) {
             selectedPosition = brand
             notifyDataSetChanged()
         }

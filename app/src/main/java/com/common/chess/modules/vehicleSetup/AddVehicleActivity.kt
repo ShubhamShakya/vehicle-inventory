@@ -1,27 +1,23 @@
 package com.common.chess.modules.vehicleSetup
 
 import android.os.Bundle
-import android.view.View
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.viewModelScope
 import com.common.chess.R
 import com.common.chess.databinding.ActivityAddVehicleNewBinding
 import com.common.chess.modules.roomDb.VehicleDatabase
 import com.common.chess.modules.roomDb.VehicleRepository
 import com.common.chess.modules.roomDb.VehicleViewModelFactory
 import com.common.chess.modules.roomDb.models.VehicleModel
+import com.common.chess.modules.vehicleSetup.dialog.VehicleBrandDialog
+import com.common.chess.modules.vehicleSetup.dialog.VehicleFuelDialog
+import com.common.chess.modules.vehicleSetup.dialog.VehicleModelDialog
 import com.common.chess.modules.vehicleSetup.models.Vehicle
 import com.common.chess.modules.vehicleSetup.viewModel.AddVehicleViewModel
-import com.common.chess.roomdb.ChessDatabase
-import com.common.chess.roomdb.ChessRepository
-import com.common.chess.viewmodel.ChessViewModelFactory
-import kotlinx.coroutines.launch
 
-class AddVehicleActivity : AppCompatActivity() {
+class AddVehicleActivity : BaseCompatActivity() {
 
     lateinit var binding: ActivityAddVehicleNewBinding
     private lateinit var viewModel: AddVehicleViewModel
@@ -83,6 +79,8 @@ class AddVehicleActivity : AppCompatActivity() {
         binding.etFuel.setOnClickListener { selectVehicleFuel() }
 
         binding.btnContinue.setOnClickListener { saveVehicleDetails() }
+
+        binding.recancel.setOnClickListener { finish() }
 
         viewModel.insertStatus.observe(this) { isSuccess ->
             if (isSuccess) {

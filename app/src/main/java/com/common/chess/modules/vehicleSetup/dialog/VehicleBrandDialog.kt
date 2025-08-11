@@ -1,9 +1,11 @@
-package com.common.chess.modules.vehicleSetup
+package com.common.chess.modules.vehicleSetup.dialog
 
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -32,6 +34,16 @@ class VehicleBrandDialog(
         savedInstanceState: Bundle?
     ): View {
         binding = DialogVehicleBrandSelectorBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, windowInsets ->
+            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
 
         binding.rvBrands.layoutManager = LinearLayoutManager(requireContext())
         val adapter = VehicleBrandAdapter(brands) { selectedBrand ->
@@ -47,8 +59,6 @@ class VehicleBrandDialog(
         }
 
         binding.btnClose.setOnClickListener { dismiss() }
-
-        return binding.root
     }
 
     class VehicleBrandAdapter(

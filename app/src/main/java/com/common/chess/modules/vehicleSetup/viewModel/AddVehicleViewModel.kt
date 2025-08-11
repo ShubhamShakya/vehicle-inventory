@@ -54,6 +54,8 @@ class AddVehicleViewModel(private val repository: VehicleRepository) : ViewModel
     }
 
     fun getAllVehicles() = repository.getAllVehicles()
+    fun getAllVehiclesCount() = repository.getAllVehiclesCount()
+    fun getAllEVVehiclesCount(id: Int) = repository.getAllEVVehiclesCount(id)
 
     // Store multiple selected brands and fuel types as sets of IDs
     val selectedBrands = MutableLiveData<MutableSet<Int>>(mutableSetOf())

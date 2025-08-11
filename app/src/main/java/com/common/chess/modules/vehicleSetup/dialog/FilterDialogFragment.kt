@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.ViewModelProvider
@@ -37,6 +39,11 @@ class FilterDialogFragment : DialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, windowInsets ->
+            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
 
         binding.recyclerView.layoutManager = LinearLayoutManager(requireActivity())
         brandAdapter = BrandAdapter(Vehicle.brands, viewModel)
@@ -46,8 +53,6 @@ class FilterDialogFragment : DialogFragment() {
     }
 
     private fun setupTabs() {
-        // Default select Brand
-        showBrandList()
 
         binding.btnBrand.setOnClickListener {
             highlightSelectedTab(binding.btnBrand)
@@ -58,6 +63,8 @@ class FilterDialogFragment : DialogFragment() {
             highlightSelectedTab(binding.btnFuel)
             showFuelList()
         }
+        // Default select Brand
+        binding.btnBrand.performClick()
     }
 
     private fun highlightSelectedTab(selected: View) {
@@ -87,8 +94,11 @@ class FilterDialogFragment : DialogFragment() {
     private fun setupButtons() {
         binding.btnClear.setOnClickListener {
             viewModel.clearFilters()
+            viewModel.fetchFilteredVehicles()
+            dismiss()
             brandAdapter.notifyDataSetChanged()
             fuelAdapter.notifyDataSetChanged()
+
         }
         binding.btnClose.setOnClickListener {
             dismiss()
