@@ -118,9 +118,13 @@
     </style>
 
     <style name="CustomCheckboxStyle" parent="Widget.Material3.CompoundButton.CheckBox">
-        <item name="colorControlActivated">@color/fab_color</item> <!-- box fill -->
-        <item name="android:buttonTintMode">src_in</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Custom.Checkbox</item>
     </style>
+
+    <style name="ThemeOverlay.Custom.Checkbox" parent="">
+        <item name="colorPrimary">@color/fab_color</item>
+    </style>
+
 
 
 
