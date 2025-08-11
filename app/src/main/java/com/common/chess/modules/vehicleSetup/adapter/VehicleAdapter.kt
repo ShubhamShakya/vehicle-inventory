@@ -8,8 +8,9 @@ import com.common.chess.R
 import com.common.chess.databinding.ItemHeaderBinding
 import com.common.chess.databinding.ItemVehicleBinding
 import com.common.chess.modules.roomDb.models.VehicleModel
+import com.common.chess.modules.vehicleSetup.models.Vehicle
 
-class VehicleAdapter(private val vehicleList: List<VehicleModel>) :
+class VehicleAdapter(private var vehicleList: List<VehicleModel>) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val VIEW_TYPE_HEADER = 0
@@ -46,6 +47,11 @@ class VehicleAdapter(private val vehicleList: List<VehicleModel>) :
         }
     }
 
+    fun setVehicles(vehicleList: List<VehicleModel>) {
+        this.vehicleList = vehicleList
+        notifyDataSetChanged()
+    }
+
     // ---------------- ViewHolders ----------------
 
     inner class HeaderViewHolder(val binding: ItemHeaderBinding) :
@@ -55,10 +61,10 @@ class VehicleAdapter(private val vehicleList: List<VehicleModel>) :
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(vehicle: VehicleModel) {
-            binding.tvModel.text = vehicle.model
-            binding.tvBrand.text = vehicle.brand
+            binding.tvModel.text = Vehicle.getModelTitleByIndex(vehicle.model.toIntOrNull()?:-1)
+            binding.tvBrand.text = Vehicle.getBrandTitleByIndex(vehicle.brand)
             binding.tvNumber.text = vehicle.numberPlate
-            binding.tvFuel.text = vehicle.fuelType
+            binding.tvFuel.text = Vehicle.getFuelTypeTitleByIndex(vehicle.fuelType)
             binding.tvYear.text = vehicle.YOP
             binding.tvDuration.text = vehicle.getYearMonthDiff()
         }

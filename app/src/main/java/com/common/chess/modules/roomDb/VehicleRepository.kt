@@ -1,6 +1,5 @@
 package com.common.chess.modules.roomDb
 
-import android.util.Log
 import androidx.lifecycle.LiveData
 import com.common.chess.modules.roomDb.models.VehicleModel
 import kotlinx.coroutines.Dispatchers
@@ -9,6 +8,21 @@ import kotlinx.coroutines.withContext
 class VehicleRepository(private val vehicleDao: VehicleDao) {
 
     fun getAllVehicles() = vehicleDao.getAllVehicles()
+
+    suspend fun getFilteredVehicles(
+        brands: Set<Int>,   // nullable
+        fuels: Set<Int>
+    ): List<VehicleModel> {
+        val brandList = brands.orEmpty()
+        val fuelList = fuels.orEmpty()
+
+        return when {
+            brandList.isEmpty() -> vehicleDao.getByFuels(fuelList.toList())
+            fuelList.isEmpty() -> vehicleDao.getByBrands(brandList.toList())
+            else -> vehicleDao.getByBrandsAndFuels(brandList.toList(), fuelList.toList())
+        }
+    }
+
 
     suspend fun getLatestVehicleModel() = vehicleDao.getLatestVehicleModel()
 

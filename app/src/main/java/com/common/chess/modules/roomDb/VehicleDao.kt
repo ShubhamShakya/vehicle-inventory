@@ -51,6 +51,15 @@ interface VehicleDao {
 
     @Query("DELETE FROM vehicle_details WHERE id = :vehicleId")
     suspend fun deleteVehicleById(vehicleId: Int)
+
+    @Query("SELECT * FROM vehicle_details WHERE brand IN (:brands)")
+    suspend fun getByBrands(brands: List<Int>): List<VehicleModel>
+
+    @Query("SELECT * FROM vehicle_details WHERE fuelType IN (:fuels)")
+    suspend fun getByFuels(fuels: List<Int>): List<VehicleModel>
+
+    @Query("SELECT * FROM vehicle_details WHERE brand IN (:brands) AND fuelType IN (:fuels)")
+    suspend fun getByBrandsAndFuels(brands: List<Int>, fuels: List<Int>): List<VehicleModel>
 }
 
 enum class VehicleFuelType {

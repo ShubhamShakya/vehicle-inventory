@@ -106,16 +106,15 @@ class AddVehicleActivity : AppCompatActivity() {
 
     private fun saveVehicleDetails() {
         if(validateFields()) {
-            val brand = Vehicle.getBrandTitleByIndex(viewModel.selectedBrand.value!!)
-            val model = Vehicle.getBrandTitleByIndex(viewModel.selectedModel.value!!)
-            val fuelType = Vehicle.getBrandTitleByIndex(viewModel.selectedFuel.value!!)
+            val brand = viewModel.selectedBrand.value?.toInt()
+            val model = viewModel.selectedModel.value.toString()
+            val fuelType = viewModel.selectedFuel.value?.toInt()
             val vehicleNumber = binding.tilVehicleNumber.editText?.text?.trim().toString()
             val yop = binding.yearOfPurchase.editText?.text?.trim().toString()
             val ownerFullName = binding.ownerName.editText?.text?.trim().toString()
-            val vehicle = VehicleModel(brand = brand, model = model, fuelType = fuelType, YOP = yop, numberPlate = vehicleNumber, ownerName = ownerFullName)
+            val vehicle = VehicleModel(brand = brand?:-1, model = model, fuelType = fuelType?:-1, YOP = yop, numberPlate = vehicleNumber, ownerName = ownerFullName)
             viewModel.insert(vehicle)
         }
-
     }
 
     private fun validateFields(): Boolean {

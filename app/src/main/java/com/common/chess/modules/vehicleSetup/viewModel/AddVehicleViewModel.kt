@@ -52,4 +52,42 @@ class AddVehicleViewModel(private val repository: VehicleRepository) : ViewModel
             _insertStatus.postValue(true) // Notify success
         }
     }
+
+    fun getAllVehicles() = repository.getAllVehicles()
+
+    // Store multiple selected brands and fuel types as sets of IDs
+    val selectedBrands = MutableLiveData<MutableSet<Int>>(mutableSetOf())
+    val selectedFuelTypes = MutableLiveData<MutableSet<Int>>(mutableSetOf())
+
+    fun toggleBrandSelection(id: Int) {
+        val current = selectedBrands.value ?: mutableSetOf()
+        if (current.contains(id)) current.remove(id) else current.add(id)
+        selectedBrands.value = current
+    }
+
+    fun toggleFuelSelection(id: Int) {
+        val current = selectedFuelTypes.value ?: mutableSetOf()
+        if (current.contains(id)) current.remove(id) else current.add(id)
+        selectedFuelTypes.value = current
+    }
+
+    /** ✅ Clears all selected filters */
+    fun clearFilters() {
+        selectedBrands.value = mutableSetOf()
+        selectedFuelTypes.value = mutableSetOf()
+    }
+
+    private val _filteredVehicles = MutableLiveData<List<VehicleModel>>()
+    val filteredVehicles: LiveData<List<VehicleModel>> = _filteredVehicles
+
+    /** ✅ Fetch vehicles based on currently selected filters */
+    fun fetchFilteredVehicles() {
+        viewModelScope.launch {
+            val brands = selectedBrands.value ?: emptySet()
+            val fuels = selectedFuelTypes.value ?: emptySet()
+            val vehicles = repository.getFilteredVehicles(brands, fuels)
+            _filteredVehicles.postValue(vehicles)
+        }
+    }
+
 }

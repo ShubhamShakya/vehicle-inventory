@@ -10,9 +10,9 @@ import java.time.Period
 data class VehicleModel(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val model: String,
-    val brand: String,
+    val brand: Int,
     val numberPlate: String,
-    val fuelType: String,
+    val fuelType: Int,
     val YOP: String, // Year of Purchase
     val ownerName: String,
     val timestamp: Long = Calendar.getInstance().timeInMillis
