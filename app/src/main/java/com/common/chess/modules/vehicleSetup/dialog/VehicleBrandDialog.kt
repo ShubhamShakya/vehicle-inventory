@@ -15,11 +15,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.common.chess.R
 import com.common.chess.databinding.DialogVehicleBrandSelectorBinding
 import com.common.chess.databinding.ItemVehicleBrandBinding
+import com.common.chess.modules.vehicleSetup.models.Vehicle
+import com.common.chess.modules.vehicleSetup.utils.BaseDialogFragment
 import com.common.chess.modules.vehicleSetup.viewModel.AddVehicleViewModel
 
-class VehicleBrandDialog(
-    private val brands: List<Pair<Int, String>>
-) : DialogFragment() {
+class VehicleBrandDialog : DialogFragment() {
 
     private lateinit var binding: DialogVehicleBrandSelectorBinding
     lateinit var viewModel: AddVehicleViewModel
@@ -48,7 +48,7 @@ class VehicleBrandDialog(
         }
 
         binding.rvBrands.layoutManager = LinearLayoutManager(requireContext())
-        val adapter = VehicleBrandAdapter(brands) { selectedBrand ->
+        val adapter = VehicleBrandAdapter(Vehicle.brands) { selectedBrand ->
             viewModel.selectBrand(selectedBrand) // Update Activity ViewModel
             dismiss() // Close dialog
         }

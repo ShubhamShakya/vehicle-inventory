@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.common.chess.modules.roomDb.VehicleRepository
 import com.common.chess.modules.roomDb.models.VehicleModel
+import com.common.chess.modules.vehicleSetup.utils.Resource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -13,7 +14,7 @@ class AddVehicleViewModel(private val repository: VehicleRepository) : ViewModel
 
     // Backing field (private)
     private val _selectedBrand = MutableLiveData<Int?>()
-    
+
     // Public immutable LiveData
     val selectedBrand: LiveData<Int?> get() = _selectedBrand
 
@@ -21,6 +22,7 @@ class AddVehicleViewModel(private val repository: VehicleRepository) : ViewModel
     fun selectBrand(brand: Int) {
         _selectedBrand.value = brand
     }
+
     // Backing field (private)
     private val _selectedModel = MutableLiveData<Int?>()
 
@@ -79,17 +81,46 @@ class AddVehicleViewModel(private val repository: VehicleRepository) : ViewModel
         selectedFuelTypes.value = mutableSetOf()
     }
 
-    private val _filteredVehicles = MutableLiveData<List<VehicleModel>>()
-    val filteredVehicles: LiveData<List<VehicleModel>> = _filteredVehicles
+    private val _filteredVehicles = MutableLiveData<Resource<List<VehicleModel>>>()
+    val filteredVehicles: LiveData<Resource<List<VehicleModel>>> = _filteredVehicles
+
+    /** ✅ Fetch vehicles based on currently selected filters */
+//    fun fetchFilteredVehicles() {
+//        viewModelScope.launch {
+//            val brands = selectedBrands.value ?: emptySet()
+//            val fuels = selectedFuelTypes.value ?: emptySet()
+//            val vehicles = repository.getFilteredVehicles(brands, fuels)
+//            _filteredVehicles.postValue(vehicles)
+//        }
+//    }
+
+
+    // Track if filter is active
+    private var isFilterActive = false
 
     /** ✅ Fetch vehicles based on currently selected filters */
     fun fetchFilteredVehicles() {
+        _filteredVehicles.value = Resource.Loading() // Optional: Add loading state
+
         viewModelScope.launch {
-            val brands = selectedBrands.value ?: emptySet()
-            val fuels = selectedFuelTypes.value ?: emptySet()
-            val vehicles = repository.getFilteredVehicles(brands, fuels)
-            _filteredVehicles.postValue(vehicles)
+            _filteredVehicles.value = Resource.Loading()
+
+            try {
+                val brands = selectedBrands.value ?: emptySet()
+                val fuels = selectedFuelTypes.value ?: emptySet()
+                val vehicles = repository.getFilteredVehicles(brands, fuels)
+
+                _filteredVehicles.value = when {
+                    vehicles.isEmpty() && (brands.isNotEmpty() || fuels.isNotEmpty()) ->
+                        Resource.Empty("No vehicles match your filters")
+                    vehicles.isEmpty() ->
+                        Resource.Empty()
+                    else ->
+                        Resource.Success(vehicles)
+                }
+            } catch (e: Exception) {
+                _filteredVehicles.value = Resource.Error(e)
+            }
         }
     }
-
 }

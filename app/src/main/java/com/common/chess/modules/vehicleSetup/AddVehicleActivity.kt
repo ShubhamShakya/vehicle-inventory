@@ -94,23 +94,23 @@ class AddVehicleActivity : BaseCompatActivity() {
             binding.etVehicleNumber.typeface = ResourcesCompat.getFont(this, R.font.satoshi_bold)
         }
         binding.etYearOfPurchase.addTextChangedListener {
-            binding.etVehicleNumber.typeface = ResourcesCompat.getFont(this, R.font.satoshi_bold)
+            binding.etYearOfPurchase.typeface = ResourcesCompat.getFont(this, R.font.satoshi_bold)
         }
         binding.etOwnerName.addTextChangedListener {
-            binding.etVehicleNumber.typeface = ResourcesCompat.getFont(this, R.font.satoshi_bold)
+            binding.etOwnerName.typeface = ResourcesCompat.getFont(this, R.font.satoshi_bold)
         }
     }
 
     private fun selectVehicleBrand() {
-        VehicleBrandDialog(Vehicle.brands).show(supportFragmentManager, "VehicleBrandDialog")
+        VehicleBrandDialog().show(supportFragmentManager, "VehicleBrandDialog")
     }
 
     private fun selectVehicleModel() {
-        VehicleModelDialog(Vehicle.modelList).show(supportFragmentManager, "VehicleModelDialog")
+        VehicleModelDialog().show(supportFragmentManager, "VehicleModelDialog")
     }
 
     private fun selectVehicleFuel() {
-        VehicleFuelDialog(Vehicle.fuelTypeList).show(supportFragmentManager, "VehicleFuelDialog")
+        VehicleFuelDialog().show(supportFragmentManager, "VehicleFuelDialog")
     }
 
     private fun saveVehicleDetails() {

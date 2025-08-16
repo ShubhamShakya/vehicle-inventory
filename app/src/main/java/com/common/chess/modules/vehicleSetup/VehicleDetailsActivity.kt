@@ -14,6 +14,7 @@ import com.common.chess.modules.roomDb.VehicleViewModelFactory
 import com.common.chess.modules.roomDb.models.VehicleModel
 import com.common.chess.modules.vehicleSetup.adapter.VehicleAdapter
 import com.common.chess.modules.vehicleSetup.dialog.FilterDialogFragment
+import com.common.chess.modules.vehicleSetup.utils.Resource
 import com.common.chess.modules.vehicleSetup.viewModel.AddVehicleViewModel
 
 class VehicleDetailsActivity : BaseCompatActivity() {
@@ -60,18 +61,33 @@ class VehicleDetailsActivity : BaseCompatActivity() {
             )
         }
         binding.layoutFilter.setOnClickListener {
-            val dialog = FilterDialogFragment()
+            val dialog = FilterDialogFragment().apply {
+
+            }
             dialog.show(supportFragmentManager, "FilterDialogFragment")
         }
-        viewModel.filteredVehicles.observe(this) { list ->
-            if(list.isNotEmpty()) {
-                // Pass data to VehicleDetailsActivity
-                adapter.setVehicles(
-                    list
-                )
-            } else {
-                Toast.makeText(this,"No Vehicles Found", Toast.LENGTH_SHORT).show()
+
+        viewModel.filteredVehicles.observe(this) { resource ->
+            when (resource) {
+                is Resource.Loading -> {
+                    // Show loading indicator if needed
+//                    binding.progressBar.visibility = View.VISIBLE
+                }
+                is Resource.Success -> {
+//                    binding.progressBar.visibility = View.GONE
+                    adapter.setVehicles(resource.data)
+                }
+                is Resource.Empty -> {
+                    adapter.setVehicles(emptyList())
+                    if (resource.message != null) {
+                        Toast.makeText(this, resource.message, Toast.LENGTH_SHORT).show()
+                    }
+                }
+                is Resource.Error -> {
+                    Toast.makeText(this, "Error: ${resource.exception.message}", Toast.LENGTH_SHORT).show()
+                }
             }
         }
+
     }
 }

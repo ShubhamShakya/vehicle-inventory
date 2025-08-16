@@ -6,7 +6,6 @@
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
-        android:name=".utils.Controller"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -28,32 +27,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".activity.GameOnboardingActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Chess">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".activity.ChessBoarActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Chess" />
-        <activity
-            android:name=".activity.SettingsActivity"
-            android:exported="false" />
         <activity
             android:name=".modules.vehicleSetup.AddVehicleActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.DialogActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme.Dialog" />
-        <activity
-            android:name=".activity.WebActivity"
             android:exported="false" />
     </application>
 
